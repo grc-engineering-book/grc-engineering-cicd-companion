@@ -6,7 +6,7 @@ SCRIPT = pathlib.Path(__file__).resolve().parents[1] / "practice_conflict.sh"
 
 def test_creates_conflict(tmp_path):
     target = tmp_path / "lab"
-    subprocess.run([str(SCRIPT), str(target)], check=True, capture_output=True)
+    subprocess.run(["bash", str(SCRIPT), str(target)], check=True, capture_output=True)
     status = subprocess.run(["git", "status", "--short"], cwd=target,
                             capture_output=True, text=True, check=True).stdout
     assert "UU access-review.md" in status
@@ -15,5 +15,5 @@ def test_creates_conflict(tmp_path):
 
 
 def test_refuses_existing_path(tmp_path):
-    result = subprocess.run([str(SCRIPT), str(tmp_path)], capture_output=True)
+    result = subprocess.run(["bash", str(SCRIPT), str(tmp_path)], capture_output=True)
     assert result.returncode == 1
