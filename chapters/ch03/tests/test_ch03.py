@@ -73,7 +73,7 @@ def test_cli_404_exit_code(api_url, monkeypatch):
 
 def test_shell_script_matches_python(api_url):
     result = subprocess.run(
-        [str(CH03 / "repo_info.sh"), "northgate-demo/claims-ingest"],
+        ["bash", str(CH03 / "repo_info.sh"), "northgate-demo/claims-ingest"],
         capture_output=True, text=True, check=True,
         env={"PATH": "/usr/bin:/bin:/usr/local/bin", "GITHUB_API_URL": api_url},
     )
