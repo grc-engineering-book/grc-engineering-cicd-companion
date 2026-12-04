@@ -16,6 +16,7 @@ security issues:
 
 - chapters/ch12/app/requirements-vulnerable.txt
 - chapters/ch13/fixtures/vulnerable.yml
+- chapters/ch25/sample/v1/requirements.txt
 - the "dirty" and "bad" fixtures under chapters/ and projects/
 
 ## Scope
