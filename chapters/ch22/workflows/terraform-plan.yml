@@ -1,0 +1,80 @@
+name: terraform-plan
+
+on:
+  pull_request:
+    branches: [main]
+    paths: ["infra/**", "policy/**"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tf-plan-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+env:
+  TF_IN_AUTOMATION: "1"
+  CONFTEST_VERSION: "0.71.1"
+  CONFTEST_SHA256: c3f6b2a753bd56e377a1e51a95ae3e057f926f2e9139f7d5b5dfbbaf810f7985
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      id-token: write
+      pull-requests: write
+    defaults:
+      run:
+        working-directory: infra
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
+        with:
+          terraform_version: 1.17.3
+          terraform_wrapper: false
+      - uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
+        with:
+          role-to-assume: ${{ vars.TF_PLAN_ROLE_ARN }}
+          aws-region: us-east-1
+      - name: Format and validate
+        run: |
+          terraform fmt -check -recursive
+          terraform init -input=false \
+            -backend-config=backend-production.hcl
+          terraform validate
+      - name: Plan
+        run: |
+          terraform plan -input=false -lock=false \
+            -var-file=production.tfvars -out=pr.tfplan
+          terraform show -json pr.tfplan > plan.json
+      - name: Install Conftest (checksum verified)
+        run: |
+          url="https://github.com/open-policy-agent/conftest/releases/download"
+          file="conftest_${CONFTEST_VERSION}_Linux_x86_64.tar.gz"
+          curl -sSfL -o "$file" "$url/v${CONFTEST_VERSION}/$file"
+          echo "${CONFTEST_SHA256}  $file" | sha256sum -c -
+          tar xzf "$file" conftest
+      - name: Policy check
+        run: ./conftest test plan.json -p ../policy/terraform
+      - name: Summarize
+        id: summary
+        env:
+          ALLOW: ${{ contains(github.event.pull_request.labels.*.name, 'allow-destroy') }}
+        run: |
+          flag=""
+          if [ "$ALLOW" = "true" ]; then flag="--allow-destroy"; fi
+          python3 ../plan_summary.py plan.json $flag \
+            --markdown "$RUNNER_TEMP/summary.md"
+      - name: Comment on pull request
+        if: always() && steps.summary.outcome != 'skipped'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          cat "$RUNNER_TEMP/summary.md" >> "$GITHUB_STEP_SUMMARY"
+          gh pr comment "$PR" --edit-last --create-if-none \
+            --body-file "$RUNNER_TEMP/summary.md"

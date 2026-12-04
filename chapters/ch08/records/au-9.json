@@ -1,0 +1,19 @@
+{
+  "control_id": "AU-9",
+  "title": "Protection of Audit Information",
+  "status": "implemented",
+  "implementation_statement": "Log archives are written to a bucket with object lock in compliance mode; only the logging service can write.",
+  "responsible_roles": [
+    "sre"
+  ],
+  "automated_checks": [
+    "LOG-02"
+  ],
+  "evidence": [
+    {
+      "type": "bucket-lock-scan",
+      "max_age_days": 2
+    }
+  ],
+  "last_reviewed": "2026-05-14"
+}

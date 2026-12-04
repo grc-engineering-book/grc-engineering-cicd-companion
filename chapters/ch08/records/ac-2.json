@@ -1,0 +1,24 @@
+{
+  "control_id": "AC-2",
+  "title": "Account Management",
+  "status": "implemented",
+  "implementation_statement": "Accounts are provisioned through the identity provider from HR records and reviewed monthly by the system owner.",
+  "responsible_roles": [
+    "system-owner",
+    "identity-team"
+  ],
+  "automated_checks": [
+    "GH-01"
+  ],
+  "evidence": [
+    {
+      "type": "access-review",
+      "max_age_days": 35
+    },
+    {
+      "type": "idp-group-export",
+      "max_age_days": 2
+    }
+  ],
+  "last_reviewed": "2026-05-14"
+}

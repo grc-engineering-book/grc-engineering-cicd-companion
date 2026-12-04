@@ -1,0 +1,46 @@
+# Expected technical conditions for selected NIST SP 800-53 controls.
+# Each check names the control(s) it supports and what it does NOT prove.
+version: 1
+system: northgate-claims (AWS account 111122223333)
+regions: [us-east-1]
+checks:
+  - id: AWS-AC2-01
+    controls: [AC-2, AC-2(3)]
+    title: Console users have signed in within the inactivity limit
+    params: {max_inactive_days: 90}
+    not_proven: Whether access is still needed; that is the access review.
+  - id: AWS-AC2-02
+    controls: [AC-2, IA-5(1)]
+    title: Active access keys are younger than the rotation limit
+    params: {max_key_age_days: 90}
+    not_proven: Whether keys are stored securely or used by the right workload.
+  - id: AWS-IA2-01
+    controls: [IA-2(1), IA-2(2)]
+    title: Every IAM user with a console password has an MFA device
+    params: {}
+    not_proven: Federated users; MFA for them is enforced in the identity provider.
+  - id: AWS-AU2-01
+    controls: [AU-2, AU-12]
+    title: A multi-region CloudTrail trail is logging
+    params: {}
+    not_proven: That the logged events match the organization's AU-2 event list.
+  - id: AWS-CM6-01
+    controls: [CM-6, CM-7, SC-7]
+    title: No security group allows administrative or database ports from anywhere
+    params: {ports: [22, 3389, 3306, 5432]}
+    not_proven: Other network paths such as NACLs, load balancers or peering.
+  - id: AWS-SC28-01
+    controls: [SC-28, SC-28(1)]
+    title: Every S3 bucket uses default encryption with the required algorithm
+    params: {required_algorithm: "aws:kms"}
+    not_proven: Key policies, key rotation, or who can use the key.
+  - id: AWS-SC28-02
+    controls: [SC-28]
+    title: EBS encryption by default is enabled in every in-scope region
+    params: {}
+    not_proven: Volumes created before the setting was enabled.
+  - id: TRK-SI2-01
+    controls: [SI-2, RA-5]
+    title: No open remediation item is past its severity-based due date
+    params: {sla_days: {critical: 15, high: 30, moderate: 90, low: 180}}
+    not_proven: That findings were correctly rated or that fixes are effective.

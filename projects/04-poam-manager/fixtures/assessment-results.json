@@ -1,0 +1,537 @@
+{
+  "assessment-results": {
+    "uuid": "4086b5bd-736b-5ec4-8732-ab747048b000",
+    "metadata": {
+      "title": "Automated Assessment Results: northgate-claims (AWS account 111122223333)",
+      "last-modified": "2026-12-04T01:14:39Z",
+      "version": "1.0",
+      "oscal-version": "1.2.3"
+    },
+    "import-ap": {
+      "href": "#assessment-plan-placeholder"
+    },
+    "results": [
+      {
+        "uuid": "78fd4835-96c4-5f04-a558-65217330e46b",
+        "title": "Automated control validation",
+        "description": "Automated checks for northgate-claims (AWS account 111122223333).",
+        "start": "2026-06-09T12:00:00Z",
+        "end": "2026-12-04T01:14:39Z",
+        "reviewed-controls": {
+          "control-selections": [
+            {
+              "include-controls": [
+                {
+                  "control-id": "ac-2"
+                },
+                {
+                  "control-id": "ac-2.3"
+                },
+                {
+                  "control-id": "au-12"
+                },
+                {
+                  "control-id": "au-2"
+                },
+                {
+                  "control-id": "cm-6"
+                },
+                {
+                  "control-id": "cm-7"
+                },
+                {
+                  "control-id": "ia-2.1"
+                },
+                {
+                  "control-id": "ia-2.2"
+                },
+                {
+                  "control-id": "ia-5.1"
+                },
+                {
+                  "control-id": "ra-5"
+                },
+                {
+                  "control-id": "sc-28"
+                },
+                {
+                  "control-id": "sc-28.1"
+                },
+                {
+                  "control-id": "sc-7"
+                },
+                {
+                  "control-id": "si-2"
+                }
+              ]
+            }
+          ]
+        },
+        "observations": [
+          {
+            "uuid": "acfd568e-09ad-51d8-98f9-cf3fb360a20d",
+            "title": "AWS-AC2-01: Console users have signed in within the inactivity limit",
+            "description": "Automated check result: fail. 1 finding(s). Not proven by this check: Whether access is still needed; that is the access review.",
+            "methods": [
+              "TEST"
+            ],
+            "types": [
+              "finding"
+            ],
+            "props": [
+              {
+                "name": "result",
+                "ns": "https://example.com/ns/grc-book",
+                "value": "fail"
+              }
+            ],
+            "subjects": [
+              {
+                "subject-uuid": "32673fb4-c821-53ab-9eda-1ecef9be29bc",
+                "type": "component",
+                "title": "123456789012"
+              }
+            ],
+            "collected": "2026-06-09T12:00:00Z",
+            "relevant-evidence": [
+              {
+                "href": "snapshot.json",
+                "description": "Configuration snapshot, SHA-256 ebea85a169308e1423028e169ec8345c71ffdb3fc35e34c16f85901541b16590"
+              }
+            ]
+          },
+          {
+            "uuid": "f593cef9-e541-5dac-ae63-9f1ef019eda4",
+            "title": "AWS-AC2-02: Active access keys are younger than the rotation limit",
+            "description": "Automated check result: fail. 1 finding(s). Not proven by this check: Whether keys are stored securely or used by the right workload.",
+            "methods": [
+              "TEST"
+            ],
+            "types": [
+              "finding"
+            ],
+            "props": [
+              {
+                "name": "result",
+                "ns": "https://example.com/ns/grc-book",
+                "value": "fail"
+              }
+            ],
+            "subjects": [
+              {
+                "subject-uuid": "32673fb4-c821-53ab-9eda-1ecef9be29bc",
+                "type": "component",
+                "title": "123456789012"
+              }
+            ],
+            "collected": "2026-06-09T12:00:00Z",
+            "relevant-evidence": [
+              {
+                "href": "snapshot.json",
+                "description": "Configuration snapshot, SHA-256 ebea85a169308e1423028e169ec8345c71ffdb3fc35e34c16f85901541b16590"
+              }
+            ]
+          },
+          {
+            "uuid": "87991d4b-c325-57b0-84ef-d53f5f8eb0df",
+            "title": "AWS-IA2-01: Every IAM user with a console password has an MFA device",
+            "description": "Automated check result: fail. 1 finding(s). Not proven by this check: Federated users; MFA for them is enforced in the identity provider.",
+            "methods": [
+              "TEST"
+            ],
+            "types": [
+              "finding"
+            ],
+            "props": [
+              {
+                "name": "result",
+                "ns": "https://example.com/ns/grc-book",
+                "value": "fail"
+              }
+            ],
+            "subjects": [
+              {
+                "subject-uuid": "32673fb4-c821-53ab-9eda-1ecef9be29bc",
+                "type": "component",
+                "title": "123456789012"
+              }
+            ],
+            "collected": "2026-06-09T12:00:00Z",
+            "relevant-evidence": [
+              {
+                "href": "snapshot.json",
+                "description": "Configuration snapshot, SHA-256 ebea85a169308e1423028e169ec8345c71ffdb3fc35e34c16f85901541b16590"
+              }
+            ]
+          },
+          {
+            "uuid": "b7a438d5-aece-5d6e-968a-348228ae1898",
+            "title": "AWS-AU2-01: A multi-region CloudTrail trail is logging",
+            "description": "Automated check result: pass. no findings. Not proven by this check: That the logged events match the organization's AU-2 event list.",
+            "methods": [
+              "TEST"
+            ],
+            "types": [
+              "control-objective"
+            ],
+            "props": [
+              {
+                "name": "result",
+                "ns": "https://example.com/ns/grc-book",
+                "value": "pass"
+              }
+            ],
+            "subjects": [
+              {
+                "subject-uuid": "32673fb4-c821-53ab-9eda-1ecef9be29bc",
+                "type": "component",
+                "title": "123456789012"
+              }
+            ],
+            "collected": "2026-06-09T12:00:00Z",
+            "relevant-evidence": [
+              {
+                "href": "snapshot.json",
+                "description": "Configuration snapshot, SHA-256 ebea85a169308e1423028e169ec8345c71ffdb3fc35e34c16f85901541b16590"
+              }
+            ]
+          },
+          {
+            "uuid": "99659b91-549c-5627-8109-13a4ab1d593d",
+            "title": "AWS-CM6-01: No security group allows administrative or database ports from anywhere",
+            "description": "Automated check result: fail. 1 finding(s). Not proven by this check: Other network paths such as NACLs, load balancers or peering.",
+            "methods": [
+              "TEST"
+            ],
+            "types": [
+              "finding"
+            ],
+            "props": [
+              {
+                "name": "result",
+                "ns": "https://example.com/ns/grc-book",
+                "value": "fail"
+              }
+            ],
+            "subjects": [
+              {
+                "subject-uuid": "32673fb4-c821-53ab-9eda-1ecef9be29bc",
+                "type": "component",
+                "title": "123456789012"
+              }
+            ],
+            "collected": "2026-06-09T12:00:00Z",
+            "relevant-evidence": [
+              {
+                "href": "snapshot.json",
+                "description": "Configuration snapshot, SHA-256 ebea85a169308e1423028e169ec8345c71ffdb3fc35e34c16f85901541b16590"
+              }
+            ]
+          },
+          {
+            "uuid": "170a8bbe-b81d-5420-9775-7a20e2cfe31d",
+            "title": "AWS-SC28-01: Every S3 bucket uses default encryption with the required algorithm",
+            "description": "Automated check result: fail. 2 finding(s). Not proven by this check: Key policies, key rotation, or who can use the key.",
+            "methods": [
+              "TEST"
+            ],
+            "types": [
+              "finding"
+            ],
+            "props": [
+              {
+                "name": "result",
+                "ns": "https://example.com/ns/grc-book",
+                "value": "fail"
+              }
+            ],
+            "subjects": [
+              {
+                "subject-uuid": "32673fb4-c821-53ab-9eda-1ecef9be29bc",
+                "type": "component",
+                "title": "123456789012"
+              }
+            ],
+            "collected": "2026-06-09T12:00:00Z",
+            "relevant-evidence": [
+              {
+                "href": "snapshot.json",
+                "description": "Configuration snapshot, SHA-256 ebea85a169308e1423028e169ec8345c71ffdb3fc35e34c16f85901541b16590"
+              }
+            ]
+          },
+          {
+            "uuid": "8112c953-a2e1-5cdb-9ec4-ce0178490369",
+            "title": "AWS-SC28-02: EBS encryption by default is enabled in every in-scope region",
+            "description": "Automated check result: fail. 1 finding(s). Not proven by this check: Volumes created before the setting was enabled.",
+            "methods": [
+              "TEST"
+            ],
+            "types": [
+              "finding"
+            ],
+            "props": [
+              {
+                "name": "result",
+                "ns": "https://example.com/ns/grc-book",
+                "value": "fail"
+              }
+            ],
+            "subjects": [
+              {
+                "subject-uuid": "32673fb4-c821-53ab-9eda-1ecef9be29bc",
+                "type": "component",
+                "title": "123456789012"
+              }
+            ],
+            "collected": "2026-06-09T12:00:00Z",
+            "relevant-evidence": [
+              {
+                "href": "snapshot.json",
+                "description": "Configuration snapshot, SHA-256 ebea85a169308e1423028e169ec8345c71ffdb3fc35e34c16f85901541b16590"
+              }
+            ]
+          },
+          {
+            "uuid": "af7095b5-3507-5ce0-a22e-fc64137034cd",
+            "title": "TRK-SI2-01: No open remediation item is past its severity-based due date",
+            "description": "Automated check result: unknown. data not collected. Not proven by this check: That findings were correctly rated or that fixes are effective.",
+            "methods": [
+              "TEST"
+            ],
+            "types": [
+              "control-objective"
+            ],
+            "props": [
+              {
+                "name": "result",
+                "ns": "https://example.com/ns/grc-book",
+                "value": "unknown"
+              }
+            ],
+            "subjects": [
+              {
+                "subject-uuid": "32673fb4-c821-53ab-9eda-1ecef9be29bc",
+                "type": "component",
+                "title": "123456789012"
+              }
+            ],
+            "collected": "2026-06-09T12:00:00Z",
+            "relevant-evidence": [
+              {
+                "href": "snapshot.json",
+                "description": "Configuration snapshot, SHA-256 ebea85a169308e1423028e169ec8345c71ffdb3fc35e34c16f85901541b16590"
+              }
+            ]
+          }
+        ],
+        "findings": [
+          {
+            "uuid": "1bf2c41c-ba3c-5c16-b3a0-c075354e0608",
+            "title": "AWS-AC2-01 failed for AC-2",
+            "description": "bob (last sign-in never)",
+            "target": {
+              "type": "objective-id",
+              "target-id": "ac-2_obj",
+              "status": {
+                "state": "not-satisfied"
+              }
+            },
+            "related-observations": [
+              {
+                "observation-uuid": "acfd568e-09ad-51d8-98f9-cf3fb360a20d"
+              }
+            ]
+          },
+          {
+            "uuid": "34960096-6abc-590b-b6bf-065a88d04194",
+            "title": "AWS-AC2-01 failed for AC-2(3)",
+            "description": "bob (last sign-in never)",
+            "target": {
+              "type": "objective-id",
+              "target-id": "ac-2.3_obj",
+              "status": {
+                "state": "not-satisfied"
+              }
+            },
+            "related-observations": [
+              {
+                "observation-uuid": "acfd568e-09ad-51d8-98f9-cf3fb360a20d"
+              }
+            ]
+          },
+          {
+            "uuid": "6244e20d-9a12-5530-af4d-bc58ce10dde9",
+            "title": "AWS-AC2-02 failed for AC-2",
+            "description": "svc-etl key ...LR3T (218 days)",
+            "target": {
+              "type": "objective-id",
+              "target-id": "ac-2_obj",
+              "status": {
+                "state": "not-satisfied"
+              }
+            },
+            "related-observations": [
+              {
+                "observation-uuid": "f593cef9-e541-5dac-ae63-9f1ef019eda4"
+              }
+            ]
+          },
+          {
+            "uuid": "dcaa1b01-6480-5c2f-86c2-9a9afe710036",
+            "title": "AWS-AC2-02 failed for IA-5(1)",
+            "description": "svc-etl key ...LR3T (218 days)",
+            "target": {
+              "type": "objective-id",
+              "target-id": "ia-5.1_obj",
+              "status": {
+                "state": "not-satisfied"
+              }
+            },
+            "related-observations": [
+              {
+                "observation-uuid": "f593cef9-e541-5dac-ae63-9f1ef019eda4"
+              }
+            ]
+          },
+          {
+            "uuid": "706fa705-a53c-5073-8684-efee80f3404b",
+            "title": "AWS-IA2-01 failed for IA-2(1)",
+            "description": "bob",
+            "target": {
+              "type": "objective-id",
+              "target-id": "ia-2.1_obj",
+              "status": {
+                "state": "not-satisfied"
+              }
+            },
+            "related-observations": [
+              {
+                "observation-uuid": "87991d4b-c325-57b0-84ef-d53f5f8eb0df"
+              }
+            ]
+          },
+          {
+            "uuid": "662fb31c-b8bd-50eb-8a1e-6ae75f44f01f",
+            "title": "AWS-IA2-01 failed for IA-2(2)",
+            "description": "bob",
+            "target": {
+              "type": "objective-id",
+              "target-id": "ia-2.2_obj",
+              "status": {
+                "state": "not-satisfied"
+              }
+            },
+            "related-observations": [
+              {
+                "observation-uuid": "87991d4b-c325-57b0-84ef-d53f5f8eb0df"
+              }
+            ]
+          },
+          {
+            "uuid": "23248fe4-189b-542f-9453-a03e7d174277",
+            "title": "AWS-CM6-01 failed for CM-6",
+            "description": "us-east-1 sg-12d7a2e902838214f ports [5432] open to ['0.0.0.0/0']",
+            "target": {
+              "type": "objective-id",
+              "target-id": "cm-6_obj",
+              "status": {
+                "state": "not-satisfied"
+              }
+            },
+            "related-observations": [
+              {
+                "observation-uuid": "99659b91-549c-5627-8109-13a4ab1d593d"
+              }
+            ]
+          },
+          {
+            "uuid": "20571f21-2a55-556b-a32f-53a7737fbb6b",
+            "title": "AWS-CM6-01 failed for CM-7",
+            "description": "us-east-1 sg-12d7a2e902838214f ports [5432] open to ['0.0.0.0/0']",
+            "target": {
+              "type": "objective-id",
+              "target-id": "cm-7_obj",
+              "status": {
+                "state": "not-satisfied"
+              }
+            },
+            "related-observations": [
+              {
+                "observation-uuid": "99659b91-549c-5627-8109-13a4ab1d593d"
+              }
+            ]
+          },
+          {
+            "uuid": "90458026-e168-593b-89af-38afd7bf92f0",
+            "title": "AWS-CM6-01 failed for SC-7",
+            "description": "us-east-1 sg-12d7a2e902838214f ports [5432] open to ['0.0.0.0/0']",
+            "target": {
+              "type": "objective-id",
+              "target-id": "sc-7_obj",
+              "status": {
+                "state": "not-satisfied"
+              }
+            },
+            "related-observations": [
+              {
+                "observation-uuid": "99659b91-549c-5627-8109-13a4ab1d593d"
+              }
+            ]
+          },
+          {
+            "uuid": "c74f270a-7f72-5101-a6c3-cc4437119127",
+            "title": "AWS-SC28-01 failed for SC-28",
+            "description": "ng-exports-tmp (none); ng-cloudtrail-logs (none)",
+            "target": {
+              "type": "objective-id",
+              "target-id": "sc-28_obj",
+              "status": {
+                "state": "not-satisfied"
+              }
+            },
+            "related-observations": [
+              {
+                "observation-uuid": "170a8bbe-b81d-5420-9775-7a20e2cfe31d"
+              }
+            ]
+          },
+          {
+            "uuid": "5b1a29cb-6f4a-52b2-adfe-e151d60ef63f",
+            "title": "AWS-SC28-01 failed for SC-28(1)",
+            "description": "ng-exports-tmp (none); ng-cloudtrail-logs (none)",
+            "target": {
+              "type": "objective-id",
+              "target-id": "sc-28.1_obj",
+              "status": {
+                "state": "not-satisfied"
+              }
+            },
+            "related-observations": [
+              {
+                "observation-uuid": "170a8bbe-b81d-5420-9775-7a20e2cfe31d"
+              }
+            ]
+          },
+          {
+            "uuid": "8522c2c7-a586-5ee7-8e42-56dd3479919b",
+            "title": "AWS-SC28-02 failed for SC-28",
+            "description": "us-east-1",
+            "target": {
+              "type": "objective-id",
+              "target-id": "sc-28_obj",
+              "status": {
+                "state": "not-satisfied"
+              }
+            },
+            "related-observations": [
+              {
+                "observation-uuid": "8112c953-a2e1-5cdb-9ec4-ce0178490369"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

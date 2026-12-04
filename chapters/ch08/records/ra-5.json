@@ -1,0 +1,19 @@
+{
+  "control_id": "RA-5",
+  "title": "Vulnerability Monitoring and Scanning",
+  "status": "implemented",
+  "implementation_statement": "Images and dependencies are scanned on every build and nightly; results feed the remediation tracker.",
+  "responsible_roles": [
+    "security-engineering"
+  ],
+  "automated_checks": [
+    "VUL-01"
+  ],
+  "evidence": [
+    {
+      "type": "scan-results",
+      "max_age_days": 2
+    }
+  ],
+  "last_reviewed": "2026-05-14"
+}

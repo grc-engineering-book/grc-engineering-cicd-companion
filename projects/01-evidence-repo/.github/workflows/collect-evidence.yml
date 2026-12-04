@@ -1,0 +1,51 @@
+name: collect-evidence
+
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: collect-evidence
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    environment: evidence
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
+        with:
+          role-to-assume: ${{ vars.EVIDENCE_ROLE_ARN }}
+          aws-region: us-east-1
+      - name: Collect
+        run: |
+          python -m evidencekit.cli collect --kind iam --out evidence
+          python -m evidencekit.cli collect --kind s3 --out evidence
+      - name: Hash
+        run: python -m evidencekit.cli manifest evidence
+      - name: Upload to locked bucket
+        env:
+          BUCKET: ${{ vars.EVIDENCE_BUCKET }}
+        run: |
+          aws s3 cp evidence "s3://${BUCKET}/" --recursive \
+            --sse aws:kms --only-show-errors
+      - name: Gap report
+        run: |
+          python -m evidencekit.cli gaps controls evidence \
+            > "$RUNNER_TEMP/gaps.txt" || true
+          cat "$RUNNER_TEMP/gaps.txt" >> "$GITHUB_STEP_SUMMARY"

@@ -1,0 +1,14 @@
+{
+  "id": "EXC-0022",
+  "check_id": "secret:github-pat:/tmp/leak/config.py:3",
+  "control_ids": ["IA-5"],
+  "scope": "test fixture",
+  "justification": "Fixture token for a demo; requested to show that secrets can never be waived by an exception record.",
+  "compensating_controls": [],
+  "risk_rating": "low",
+  "requested_by": "tomas.rivera",
+  "approved_by": "leah.brandt (ISSO)",
+  "approved_on": "2026-11-20",
+  "expires": "2026-12-31",
+  "poam_id": null
+}

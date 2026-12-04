@@ -1,0 +1,19 @@
+{
+  "control_id": "CM-6",
+  "title": "Configuration Settings",
+  "status": "implemented",
+  "implementation_statement": "Hardened settings are defined in the image build and enforced by policy checks on Terraform plans.",
+  "responsible_roles": [
+    "platform-engineering"
+  ],
+  "automated_checks": [
+    "CFG-01"
+  ],
+  "evidence": [
+    {
+      "type": "policy-results",
+      "max_age_days": 2
+    }
+  ],
+  "last_reviewed": "2026-05-14"
+}

@@ -1,0 +1,20 @@
+{
+  "control_id": "AC-17",
+  "title": "Remote Access",
+  "status": "implemented",
+  "implementation_statement": "Administrative remote access uses the cloud provider's session manager; no inbound SSH or RDP is permitted.",
+  "responsible_roles": [
+    "platform-engineering"
+  ],
+  "inherited_from": "Cloud service provider (FedRAMP authorized)",
+  "automated_checks": [
+    "NET-02"
+  ],
+  "evidence": [
+    {
+      "type": "security-group-scan",
+      "max_age_days": 2
+    }
+  ],
+  "last_reviewed": "2026-05-14"
+}

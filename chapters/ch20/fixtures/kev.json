@@ -1,0 +1,5 @@
+{"title": "Demo subset in the CISA KEV catalog format",
+ "vulnerabilities": [
+  {"cveID": "DEMO-CVE-0004", "vendorProject": "Demo", "product": "pyyaml",
+   "dateAdded": "2026-10-28", "dueDate": "2026-11-04"}
+ ]}

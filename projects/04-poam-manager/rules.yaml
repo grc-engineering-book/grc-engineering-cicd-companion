@@ -1,0 +1,10 @@
+# Which remediation items go on the POA&M. These rules come from the
+# authorization requirements; confirm them with your authorizing
+# official or program office.
+include_overdue: true          # not remediated within timeframe
+include_risk_accepted: true    # every accepted risk is tracked
+include_severities: [critical] # open criticals, even before due
+include_assessment_findings: true
+# Assessment findings get a scheduled completion date this many days
+# after the observation, until a person sets a better one.
+assessment_due_days: 90

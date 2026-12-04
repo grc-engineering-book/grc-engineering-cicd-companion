@@ -1,0 +1,25 @@
+{
+  "control_id": "CM-3",
+  "title": "Configuration Change Control",
+  "status": "implemented",
+  "implementation_statement": "All changes reach the main branch through pull requests that require code owner approval and passing checks.",
+  "responsible_roles": [
+    "platform-engineering"
+  ],
+  "automated_checks": [
+    "GH-01",
+    "GH-02",
+    "GH-04"
+  ],
+  "evidence": [
+    {
+      "type": "ruleset-export",
+      "max_age_days": 2
+    },
+    {
+      "type": "pr-sample",
+      "max_age_days": 35
+    }
+  ],
+  "last_reviewed": "2026-05-14"
+}

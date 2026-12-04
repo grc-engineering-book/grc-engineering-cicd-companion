@@ -1,0 +1,7 @@
+control_id: AC-2
+owner: identity-team
+evidence:
+  - type: iam-user-snapshot
+    max_age_days: 2
+  - type: access-review
+    max_age_days: 95

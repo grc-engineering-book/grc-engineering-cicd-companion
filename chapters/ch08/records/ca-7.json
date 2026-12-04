@@ -1,0 +1,17 @@
+{
+  "control_id": "CA-7",
+  "title": "Continuous Monitoring",
+  "status": "implemented",
+  "implementation_statement": "Automated checks run daily and results are reviewed monthly by the ISSO, who reports to the authorizing official.",
+  "responsible_roles": [
+    "isso",
+    "grc-engineering"
+  ],
+  "evidence": [
+    {
+      "type": "conmon-report",
+      "max_age_days": 35
+    }
+  ],
+  "last_reviewed": "2026-05-14"
+}

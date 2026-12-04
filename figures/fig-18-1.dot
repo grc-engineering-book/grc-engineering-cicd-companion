@@ -1,0 +1,9 @@
+digraph xwalk {
+  graph [rankdir=LR, bgcolor="white", fontname="Helvetica", pad=0.3, nodesep=0.22, ranksep=1.2, dpi=200];
+  node  [shape=box, style="rounded,filled", fillcolor="white", color="#555555", fontname="Helvetica", fontsize=13, margin="0.15,0.07"];
+  edge  [color="#555555", arrowsize=0.7, fontname="Helvetica", fontsize=11];
+  chk [label="AWS-IA2-01\nconsole IAM users have MFA", fillcolor="#DCE9F7", color="#1F5FA8", fontsize=15];
+  n [label="SP 800-53 IA-2(1)"]; i [label="ISO 27001 A.8.5"]; s [label="SOC 2 CC6.1"]; c [label="CIS v8.1 6.5"]; p [label="PCI DSS 8.4.1"]; m [label="SP 800-171 3.5.3"];
+  chk -> n [label="subset-of, 0.6"]; chk -> i [label="subset-of, 0.3"]; chk -> s [label="subset-of, 0.2"];
+  chk -> c [label="intersects-with, 0.5"]; chk -> p [label="intersects-with, 0.4"]; chk -> m [label="subset-of, 0.3"];
+}

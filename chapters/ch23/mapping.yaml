@@ -1,0 +1,14 @@
+# Which controls each provider rule supports. Coverage is partial for
+# every entry; see Chapter 18 on why.
+aws_config:
+  s3-bucket-server-side-encryption-enabled: [SC-28]
+  s3-bucket-level-public-access-prohibited: [AC-3, SC-7]
+  iam-user-mfa-enabled: [IA-2(1)]
+  cloudtrail-enabled: [AU-2, AU-12]
+azure_policy:
+  storage-disallow-public-blob-access: [AC-3, SC-7]
+  storage-require-secure-transfer: [SC-8]
+gcp_scc:
+  PUBLIC_BUCKET_ACL: [AC-3, SC-7]
+  BUCKET_POLICY_ONLY_DISABLED: [AC-3]
+  MFA_NOT_ENFORCED: [IA-2(1)]

@@ -1,0 +1,8 @@
+{
+  "id": "EXC-0023",
+  "check_id": "sast:B602:app/claims/bad_mod.py",
+  "control_ids": ["SI-10"],
+  "scope": "bad_mod.py",
+  "justification": "Too short",
+  "approved_by": "nobody"
+}

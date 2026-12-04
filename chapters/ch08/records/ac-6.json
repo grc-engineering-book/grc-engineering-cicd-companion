@@ -1,0 +1,20 @@
+{
+  "control_id": "AC-6",
+  "title": "Least Privilege",
+  "status": "partially-implemented",
+  "implementation_statement": "Production IAM roles are scoped per service. Two legacy batch roles still hold broad permissions and are tracked as POA&M items.",
+  "responsible_roles": [
+    "platform-engineering",
+    "grc-engineering"
+  ],
+  "automated_checks": [
+    "IAM-01"
+  ],
+  "evidence": [
+    {
+      "type": "iam-policy-scan",
+      "max_age_days": 2
+    }
+  ],
+  "last_reviewed": "2026-05-14"
+}

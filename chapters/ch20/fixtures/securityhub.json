@@ -1,0 +1,23 @@
+{"Findings": [
+  {"Id": "arn:aws:securityhub:us-east-1:111122223333:security-control/S3.8/finding/demo-1",
+   "GeneratorId": "security-control/S3.8",
+   "Title": "S3 general purpose buckets should block public access",
+   "Severity": {"Label": "HIGH"},
+   "Compliance": {"Status": "FAILED", "SecurityControlId": "S3.8"},
+   "Resources": [{"Type": "AwsS3Bucket", "Id": "arn:aws:s3:::northgate-demo-exports"}],
+   "RecordState": "ACTIVE", "Workflow": {"Status": "NEW"}},
+  {"Id": "arn:aws:securityhub:us-east-1:111122223333:security-control/IAM.6/finding/demo-2",
+   "GeneratorId": "security-control/IAM.6",
+   "Title": "Hardware MFA should be enabled for the root user",
+   "Severity": {"Label": "CRITICAL"},
+   "Compliance": {"Status": "FAILED", "SecurityControlId": "IAM.6"},
+   "Resources": [{"Type": "AwsAccount", "Id": "AWS::::Account:111122223333"}],
+   "RecordState": "ACTIVE", "Workflow": {"Status": "SUPPRESSED"}},
+  {"Id": "arn:aws:securityhub:us-east-1:111122223333:security-control/EC2.2/finding/demo-3",
+   "GeneratorId": "security-control/EC2.2",
+   "Title": "VPC default security groups should not allow inbound or outbound traffic",
+   "Severity": {"Label": "MEDIUM"},
+   "Compliance": {"Status": "FAILED", "SecurityControlId": "EC2.2"},
+   "Resources": [{"Type": "AwsEc2SecurityGroup", "Id": "arn:aws:ec2:us-east-1:111122223333:security-group/sg-0demo"}],
+   "RecordState": "ARCHIVED", "Workflow": {"Status": "RESOLVED"}}
+]}

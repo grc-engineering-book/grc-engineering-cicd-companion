@@ -1,0 +1,75 @@
+# Reusable compliance gate. Callers upload their tool results as an
+# artifact named by `results-artifact`, then call this workflow.
+name: compliance-gate
+
+on:
+  workflow_call:
+    inputs:
+      results-artifact:
+        type: string
+        required: true
+      system-file:
+        type: string
+        default: .grc/system.yaml
+    outputs:
+      decision:
+        value: ${{ jobs.gate.outputs.decision }}
+
+permissions:
+  contents: read
+
+jobs:
+  gate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    outputs:
+      decision: ${{ steps.decide.outputs.decision }}
+    steps:
+      - name: Check out caller (for .grc/system.yaml)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          path: caller
+      - name: Check out gate policy
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: northgate-demo/compliance-gate
+          ref: main
+          persist-credentials: false
+          path: gate
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - run: pip install PyYAML==6.0.3 jsonschema==4.26.0
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: ${{ inputs.results-artifact }}
+          path: results
+      - name: Decide
+        id: decide
+        env:
+          SYSTEM_FILE: ${{ inputs.system-file }}
+        run: |
+          set +e
+          (cd gate && python -m gatekit.decide --policy tiers.yaml \
+            --system "../caller/${SYSTEM_FILE}" --results ../results \
+            --exceptions exceptions --out ../decision.json \
+            --summary "$GITHUB_STEP_SUMMARY")
+          rc=$?
+          set -e
+          if [ "$rc" -eq 2 ]; then exit 2; fi
+          decision=$(python -c \
+            "import json; print(json.load(open('decision.json'))['decision'])")
+          echo "decision=$decision" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: gate-decision
+          path: decision.json
+          retention-days: 90
+      - name: Enforce
+        if: steps.decide.outputs.decision != 'allow'
+        run: |
+          echo "Compliance gate blocked this change. See the summary."
+          exit 1

@@ -1,0 +1,14 @@
+name: hello
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  greet:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Say hello
+        run: echo "Hello from run ${GITHUB_RUN_ID} on ${RUNNER_OS}"

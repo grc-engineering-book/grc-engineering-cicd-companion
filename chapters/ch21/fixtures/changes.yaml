@@ -1,0 +1,7 @@
+changes:
+  - change_id: CHG-2026-0412
+    summary: Reduce required approvals to 1 during holiday staffing
+    approved_by: Ravi Menon
+    window_start: "2026-11-30"
+    window_end: "2026-11-30"
+    paths: ["ruleset_main.required_approving_review_count"]

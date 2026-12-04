@@ -1,0 +1,16 @@
+# Deployment gate thresholds (author's pattern; set yours by risk).
+# A category fails the gate when its count is greater than max.
+version: 1
+thresholds:
+  tests_failed:          {max: 0}
+  secrets:               {max: 0}
+  sast_high:             {max: 0}   # Bandit HIGH severity
+  sast_medium:           {max: 5}   # Bandit MEDIUM severity
+  codeql_errors:         {max: 0}   # CodeQL results at level "error"
+  dependency_vulns:      {max: 0}   # known vulnerabilities with a fix available
+# Findings listed here are accepted risks with an expiry date.
+exceptions:
+  - id: DEMO-ACCEPTED-0001
+    reason: Example accepted risk; vendor fix pending.
+    approved_by: isso
+    expires: 2026-12-31

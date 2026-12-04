@@ -1,0 +1,9 @@
+{
+  "exception_id": "EXC-0011",
+  "status": "approved",
+  "approved_by": "Leah Brandt",
+  "reason": "zlib1g in base image; vendor fix pending; container has no compression input from users",
+  "compensating_controls": ["SC-7 egress restrictions", "SI-4 runtime monitoring"],
+  "expires": "2027-01-31",
+  "fingerprints": ["e3c5b5f11b2a277a"]
+}

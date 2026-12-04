@@ -1,0 +1,34 @@
+# Compliance Check Report
+
+Generated: {{ generated_at }}
+
+## Summary
+
+| Result | Count |
+| --- | --- |
+| Pass | {{ counts.pass }} |
+| Fail | {{ counts.fail }} |
+| Unknown | {{ counts.unknown }} |
+
+A passing check shows that a specific condition held when it was collected.
+It does not by itself establish that a control is fully implemented.
+
+## Check results
+
+| Check | Controls | Target | Result | Observed | Collected |
+| --- | --- | --- | --- | --- | --- |
+{% for r in results %}
+| {{ r.check_id }} | {{ r.control_ids | join(", ") }} | {{ r.target }} | {{ r.result | upper }} | {{ r.observed }} | {{ r.collected_at }} |
+{% endfor %}
+
+## Evidence gaps
+
+{% if gaps %}
+| Control | Evidence type | Status | Last collected | Age (days) |
+| --- | --- | --- | --- | --- |
+{% for g in gaps %}
+| {{ g.control_id }} | {{ g.evidence_type }} | {{ g.status }} | {{ g.last_collected or "never" }} | {{ g.age_days if g.age_days is not none else "n/a" }} |
+{% endfor %}
+{% else %}
+No missing or stale evidence.
+{% endif %}

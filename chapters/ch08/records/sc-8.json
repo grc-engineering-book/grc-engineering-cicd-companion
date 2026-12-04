@@ -1,0 +1,19 @@
+{
+  "control_id": "SC-8",
+  "title": "Transmission Confidentiality and Integrity",
+  "status": "implemented",
+  "implementation_statement": "External endpoints require TLS 1.2 or higher; internal service traffic uses TLS through the service mesh.",
+  "responsible_roles": [
+    "platform-engineering"
+  ],
+  "automated_checks": [
+    "TLS-01"
+  ],
+  "evidence": [
+    {
+      "type": "tls-scan",
+      "max_age_days": 8
+    }
+  ],
+  "last_reviewed": "2026-05-14"
+}

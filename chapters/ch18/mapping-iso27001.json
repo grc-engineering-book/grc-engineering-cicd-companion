@@ -1,0 +1,95 @@
+{
+  "mapping-collection": {
+    "uuid": "59cbc630-ae2b-50b0-a2e3-f495d8dd7134",
+    "metadata": {
+      "title": "Northgate automated checks to ISO/IEC 27001:2022 Annex A",
+      "last-modified": "2026-12-04T00:21:03Z",
+      "version": "0.1",
+      "oscal-version": "1.2.3"
+    },
+    "provenance": {
+      "method": "human",
+      "matching-rationale": "semantic",
+      "status": "draft",
+      "mapping-description": "Analyst judgment of how much of each target requirement an automated check verifies."
+    },
+    "mappings": [
+      {
+        "uuid": "0cf7c9c8-4450-535a-8d8a-0ae659d7f7c0",
+        "source-resource": {
+          "type": "catalog",
+          "href": "#northgate-check-catalog"
+        },
+        "target-resource": {
+          "type": "catalog",
+          "href": "#iso27001-2022"
+        },
+        "maps": [
+          {
+            "uuid": "f0a6db4b-1946-5d84-aa7c-ce335c89f888",
+            "relationship": "subset-of",
+            "sources": [
+              {
+                "type": "control",
+                "id-ref": "AWS-IA2-01"
+              }
+            ],
+            "targets": [
+              {
+                "type": "control",
+                "id-ref": "A.8.5"
+              }
+            ],
+            "coverage": {
+              "generation-method": "arbitrary",
+              "target-coverage": 0.3
+            },
+            "remarks": "A.8.5 secure authentication is broader than MFA on one platform."
+          },
+          {
+            "uuid": "03469926-5ed9-5942-9224-75ff3d9c4a8a",
+            "relationship": "subset-of",
+            "sources": [
+              {
+                "type": "control",
+                "id-ref": "AWS-SC28-01"
+              }
+            ],
+            "targets": [
+              {
+                "type": "control",
+                "id-ref": "A.8.24"
+              }
+            ],
+            "coverage": {
+              "generation-method": "arbitrary",
+              "target-coverage": 0.2
+            },
+            "remarks": "A.8.24 use of cryptography includes rules and key management."
+          },
+          {
+            "uuid": "af752d84-9ce0-55f0-8c5a-28d55de1a6ac",
+            "relationship": "subset-of",
+            "sources": [
+              {
+                "type": "control",
+                "id-ref": "GH-04"
+              }
+            ],
+            "targets": [
+              {
+                "type": "control",
+                "id-ref": "A.8.32"
+              }
+            ],
+            "coverage": {
+              "generation-method": "arbitrary",
+              "target-coverage": 0.3
+            },
+            "remarks": "Change management procedures still required."
+          }
+        ]
+      }
+    ]
+  }
+}

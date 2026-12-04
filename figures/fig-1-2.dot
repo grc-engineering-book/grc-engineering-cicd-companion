@@ -1,0 +1,20 @@
+digraph ecosystem {
+  graph [rankdir=TB, bgcolor="white", fontname="Helvetica", pad=0.3, nodesep=0.3, ranksep=0.9, dpi=200];
+  node  [shape=box, style="rounded,filled", fillcolor="white", color="#555555", fontname="Helvetica", fontsize=14, margin="0.2,0.12"];
+  edge  [color="#555555", fontname="Helvetica", fontsize=12, fontcolor="#333333", arrowsize=0.7];
+
+  grc   [label="GRC team\nframeworks, scope,\nrisk decisions"];
+  sec   [label="Security engineering\nsafeguards, scanners"];
+  plat  [label="Platform engineering\npipelines, cloud, Terraform"];
+  dev   [label="Development teams\ncode, pull requests"];
+  eng   [label="GRC engineer\nchecks, evidence pipelines,\ncontrol mappings", fillcolor="#DCE9F7", color="#1F5FA8", penwidth=2, fontsize=15];
+  assess[label="Assessors and auditors\ntest procedures, findings"];
+  lead  [label="Leadership and AO\nrisk acceptance,\nauthorization"];
+
+  grc  -> eng [label="control requirements"];
+  sec  -> eng [label="scan results"];
+  plat -> eng [label="APIs, logs, config in;\nchecks and policies out (via PR)", dir=both];
+  dev  -> eng [label="change history"];
+  eng  -> assess [label="evidence by control"];
+  eng  -> lead   [label="status and trends"];
+}

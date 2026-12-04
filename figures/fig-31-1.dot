@@ -1,0 +1,27 @@
+digraph e2e {
+  graph [rankdir=TB, bgcolor="white", fontname="Helvetica", pad=0.3, nodesep=0.3, ranksep=0.4, dpi=200];
+  node  [shape=box, style="rounded,filled", fillcolor="white", color="#555555", fontname="Helvetica", fontsize=13, margin="0.15,0.08"];
+  edge  [color="#555555", arrowsize=0.7, fontname="Helvetica", fontsize=11];
+  subgraph cluster_change { label="Change time"; fontname="Helvetica"; fontsize=13; color="#BBBBBB";
+    pr [label="Pull request\nscans", fillcolor="#DCE9F7", color="#1F5FA8"];
+    gate [label="Project 3\ncompliance gate"];
+  }
+  subgraph cluster_daily { label="Daily"; fontname="Helvetica"; fontsize=13; color="#BBBBBB";
+    coll [label="Project 1\nevidence collection"];
+    val [label="Project 2\ncontrol validation"];
+    rem [label="Chapter 20\nremediation items"];
+    mon [label="Chapter 21\nfreshness, drift"];
+  }
+  subgraph cluster_monthly { label="Monthly"; fontname="Helvetica"; fontsize=13; color="#BBBBBB";
+    poam [label="Project 4\nPOA&M"];
+  }
+  store [label="Locked evidence bucket\nrecords, manifests, history", fillcolor="#E6F4EA", color="#2E7D32"];
+  dash [label="Project 5\ndashboard", fillcolor="#FFF3D6", color="#B7791F"];
+  ass [label="Assessor\nexport package"];
+  pr -> gate -> store;
+  coll -> store; val -> store; rem -> store; mon -> dash;
+  rem -> val [label=" items"];
+  store -> poam [label=" items, AR"];
+  poam -> store;
+  store -> dash; store -> ass;
+}

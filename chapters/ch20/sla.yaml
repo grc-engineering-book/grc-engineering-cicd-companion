@@ -1,0 +1,11 @@
+# Remediation timeframe policy. Choose one model.
+# Values are policy decisions. Cite the source for each.
+
+model: severity
+
+# Northgate internal policy, approved 2026-02-10 (POL-VM-003).
+severity_days:
+  critical: 15
+  high: 30
+  medium: 90
+  low: 180

@@ -1,0 +1,16 @@
+{
+  "control_id": "AC-3",
+  "title": "Access Enforcement",
+  "status": "implemented",
+  "implementation_statement": "Application roles are enforced by the authorization service; cloud access is enforced by IAM policies managed in Terraform.",
+  "responsible_roles": [
+    "platform-engineering"
+  ],
+  "evidence": [
+    {
+      "type": "iam-policy-scan",
+      "max_age_days": 2
+    }
+  ],
+  "last_reviewed": "2026-05-14"
+}

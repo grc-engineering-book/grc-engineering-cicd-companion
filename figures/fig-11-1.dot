@@ -1,0 +1,22 @@
+digraph actions {
+  graph [rankdir=TB, bgcolor="white", fontname="Helvetica", pad=0.3, nodesep=0.35, ranksep=0.45, dpi=200, compound=true];
+  node  [shape=box, style="rounded,filled", fillcolor="white", color="#555555", fontname="Helvetica", fontsize=14, margin="0.18,0.08"];
+  edge  [color="#555555", arrowsize=0.7, fontname="Helvetica", fontsize=12];
+  ev [label="Event\npush, pull_request, schedule,\nworkflow_dispatch", fillcolor="#FFF3D6", color="#B7791F"];
+  wf [label="Workflow\n.github/workflows/*.yml", fillcolor="#DCE9F7", color="#1F5FA8"];
+  subgraph cluster_a { label="Job A on runner 1 (fresh VM)"; fontname="Helvetica-Bold"; fontsize=13; color="#999999"; style=rounded;
+    a1 [label="step: uses action@SHA"]; a2 [label="step: run shell"]; a1 -> a2; }
+  subgraph cluster_b { label="Job B on runner 2, needs A"; fontname="Helvetica-Bold"; fontsize=13; color="#999999"; style=rounded;
+    b1 [label="step: download artifact"]; b2 [label="step: deploy"]; b1 -> b2; }
+  cred [label="Credentials\nGITHUB_TOKEN (permissions)\nsecrets, vars, OIDC token", fillcolor="#F4F4F4"];
+  art [label="Artifacts and summaries\nresults, evidence bundle", fillcolor="#E6F4EA", color="#2E7D32"];
+  env [label="Environment\napprovals, env secrets", fillcolor="#FBE3E0", color="#B23B2E"];
+  ev -> wf;
+  wf -> a1 [lhead=cluster_a];
+  wf -> b1 [lhead=cluster_b];
+  a2 -> b1 [ltail=cluster_a, lhead=cluster_b, label=" needs / outputs"];
+  cred -> a1 [style=dashed, lhead=cluster_a];
+  env -> b2 [style=dashed, lhead=cluster_b, label=" gates"];
+  a2 -> art [ltail=cluster_a];
+  b2 -> art [ltail=cluster_b];
+}

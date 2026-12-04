@@ -1,0 +1,6 @@
+item_id,title,severity,detected,status,owner
+POAM-101,Outdated OpenSSL in base image,high,2026-04-20,open,platform
+POAM-102,TLS 1.0 enabled on legacy endpoint,moderate,2026-02-01,in-progress,platform
+POAM-103,Missing log forwarding on batch host,low,2026-05-15,open,sre
+POAM-104,Admin account without MFA,critical,2026-05-20,closed,identity
+POAM-105,Unpinned third-party action,moderate,2026-05-01,open,grc-engineering

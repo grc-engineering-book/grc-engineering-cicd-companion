@@ -1,0 +1,5 @@
+# Policy and exceptions change only with GRC approval.
+/tiers.yaml           @northgate-demo/grc
+/exceptions/          @northgate-demo/grc
+/gatekit/             @northgate-demo/grc-engineering
+/.github/workflows/   @northgate-demo/grc-engineering

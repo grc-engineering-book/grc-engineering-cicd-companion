@@ -1,0 +1,19 @@
+{
+  "control_id": "IA-2",
+  "title": "Identification and Authentication (Organizational Users)",
+  "status": "implemented",
+  "implementation_statement": "All workforce users authenticate through the identity provider with phishing-resistant MFA.",
+  "responsible_roles": [
+    "identity-team"
+  ],
+  "automated_checks": [
+    "IDP-01"
+  ],
+  "evidence": [
+    {
+      "type": "mfa-report",
+      "max_age_days": 8
+    }
+  ],
+  "last_reviewed": "2026-05-14"
+}

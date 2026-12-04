@@ -1,0 +1,30 @@
+{
+  "repository": "northgate-demo/claims-ingest",
+  "default_branch": "main",
+  "collected_at": "2026-06-09T02:14:07Z",
+  "collector": "chapters/ch06/collect_repo_settings.py",
+  "security_and_analysis": {
+    "secret_scanning": {
+      "status": "enabled"
+    },
+    "secret_scanning_push_protection": {
+      "status": "disabled"
+    }
+  },
+  "branch_rules": [
+    {
+      "type": "required_status_checks",
+      "ruleset_source_type": "Repository",
+      "ruleset_id": 42,
+      "parameters": {
+        "strict_required_status_checks_policy": true,
+        "required_status_checks": [
+          {
+            "context": "test"
+          }
+        ]
+      }
+    }
+  ],
+  "dependabot_alerts": "disabled"
+}

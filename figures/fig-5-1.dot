@@ -1,0 +1,16 @@
+digraph repo {
+  graph [rankdir=LR, bgcolor="white", fontname="Helvetica", pad=0.3, nodesep=0.18, ranksep=0.5, dpi=200];
+  node  [shape=box, style="rounded,filled", fillcolor="white", color="#555555", fontname="Helvetica", fontsize=13, margin="0.15,0.07"];
+  edge  [color="#888888", arrowhead=none];
+  root [label="northgate-grc/", fillcolor="#DCE9F7", color="#1F5FA8", fontname="Helvetica-Bold", fontsize=15];
+  a [label="README.md, SECURITY.md, CODEOWNERS\nwhat, how to report, who reviews  |  GRC leads"];
+  b [label=".github/\nworkflows, issue forms, PR template  |  GRC leads"];
+  c [label="controls/\none YAML record per control  |  GRC analysts"];
+  d [label="checks/\nPython checks  |  GRC engineering"];
+  e [label="policies/\nRego policies and tests  |  GRC engineering, platform"];
+  f [label="schemas/\nJSON Schemas  |  GRC engineering"];
+  g [label="evidence/\nwritten by workflows only  |  automation", fillcolor="#FFF3D6", color="#B7791F"];
+  h [label="docs/\nprocedures, runbooks, decisions  |  GRC"];
+  i [label="tests/\nunit tests and fixtures  |  GRC engineering"];
+  root -> {a b c d e f g h i};
+}

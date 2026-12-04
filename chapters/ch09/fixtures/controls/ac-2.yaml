@@ -1,0 +1,12 @@
+control_id: AC-2
+title: Account Management
+status: implemented
+implementation_statement: >
+  Production accounts are provisioned through the identity provider and
+  reviewed monthly by the system owner.
+responsible_roles: [system-owner, platform-engineering]
+evidence:
+  - type: access-review
+    max_age_days: 35
+  - type: idp-group-export
+    max_age_days: 2

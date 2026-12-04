@@ -1,0 +1,19 @@
+{
+  "control_id": "CM-8",
+  "title": "System Component Inventory",
+  "status": "implemented",
+  "implementation_statement": "The inventory is generated daily from cloud provider APIs and the repository list.",
+  "responsible_roles": [
+    "platform-engineering"
+  ],
+  "automated_checks": [
+    "INV-01"
+  ],
+  "evidence": [
+    {
+      "type": "inventory-export",
+      "max_age_days": 2
+    }
+  ],
+  "last_reviewed": "2026-05-14"
+}

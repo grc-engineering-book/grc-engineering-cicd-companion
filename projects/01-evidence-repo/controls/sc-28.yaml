@@ -1,0 +1,5 @@
+control_id: SC-28
+owner: platform-engineering
+evidence:
+  - type: storage-encryption-scan
+    max_age_days: 2

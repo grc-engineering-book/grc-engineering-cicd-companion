@@ -1,0 +1,25 @@
+# Read-only access for the claims on-call group in one namespace.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: claims-oncall-read
+  namespace: claims
+rules:
+  - apiGroups: ["", "apps"]
+    resources: ["pods", "pods/log", "deployments", "replicasets",
+                "services", "events"]
+    verbs: ["get", "list", "watch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: claims-oncall-read
+  namespace: claims
+subjects:
+  - kind: Group
+    name: claims-oncall
+    apiGroup: rbac.authorization.k8s.io
+roleRef:
+  kind: Role
+  name: claims-oncall-read
+  apiGroup: rbac.authorization.k8s.io

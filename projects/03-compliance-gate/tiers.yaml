@@ -1,0 +1,30 @@
+# Compliance gate policy. Owned by GRC engineering; changes need
+# review from the ISSO (see CODEOWNERS).
+version: "2026.11"
+
+# Data classification -> tier. A system declares its data class in
+# .grc/system.yaml; unknown classes are a configuration error.
+data_class_tiers:
+  phi: tier-1
+  pii: tier-1
+  internal: tier-2
+  public: tier-3
+
+tiers:
+  tier-1:
+    required_results: [junit.xml, bandit.json, pip-audit.json,
+                       gitleaks.json]
+    max: {tests_failed: 0, secrets: 0, sast_high: 0, sast_medium: 0,
+          dependency_vulns: 0}
+    exceptions_allowed_for: [sast_medium, dependency_vulns]
+  tier-2:
+    required_results: [junit.xml, bandit.json, pip-audit.json,
+                       gitleaks.json]
+    max: {tests_failed: 0, secrets: 0, sast_high: 0, sast_medium: 5,
+          dependency_vulns: 0}
+    exceptions_allowed_for: [sast_high, sast_medium, dependency_vulns]
+  tier-3:
+    required_results: [junit.xml, gitleaks.json]
+    max: {tests_failed: 0, secrets: 0, sast_high: 3, sast_medium: 20,
+          dependency_vulns: 5}
+    exceptions_allowed_for: [sast_high, sast_medium, dependency_vulns]

@@ -1,0 +1,21 @@
+{
+  "control_id": "IA-5",
+  "title": "Authenticator Management",
+  "status": "implemented",
+  "implementation_statement": "Workflows use OIDC federation; no long-lived cloud keys are stored as repository secrets.",
+  "responsible_roles": [
+    "platform-engineering",
+    "grc-engineering"
+  ],
+  "automated_checks": [
+    "GH-08",
+    "GH-09"
+  ],
+  "evidence": [
+    {
+      "type": "secret-inventory",
+      "max_age_days": 8
+    }
+  ],
+  "last_reviewed": "2026-05-14"
+}

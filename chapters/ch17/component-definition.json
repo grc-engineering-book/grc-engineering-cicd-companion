@@ -1,0 +1,116 @@
+{
+  "component-definition": {
+    "uuid": "41013bdb-757c-56ff-b689-a563c5c9ffcb",
+    "metadata": {
+      "title": "GitHub Repository Security Baseline",
+      "last-modified": "2026-12-04T00:20:35Z",
+      "version": "1.0",
+      "oscal-version": "1.2.3"
+    },
+    "components": [
+      {
+        "uuid": "73d1f7ec-1e36-5e74-956e-4e2447c8c822",
+        "type": "service",
+        "title": "GitHub organization and repositories",
+        "description": "Source control, review and CI/CD platform for Northgate systems.",
+        "control-implementations": [
+          {
+            "uuid": "ab2fb726-e44c-5a37-891d-cbe7b7c235f1",
+            "source": "https://raw.githubusercontent.com/usnistgov/oscal-content/main/nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_catalog.json",
+            "description": "Controls supported by the repository security baseline.",
+            "implemented-requirements": [
+              {
+                "uuid": "af82963e-dfba-57e3-bd21-d167d9795c26",
+                "control-id": "au-9",
+                "description": "Repository ruleset and security settings enforce: GH-05 Force pushes to the default branch are blocked. Verified daily by the settings check.",
+                "props": [
+                  {
+                    "name": "implementation-status",
+                    "value": "implemented"
+                  }
+                ]
+              },
+              {
+                "uuid": "89d3b6b2-c279-5886-bbbc-d4f3d067ccfe",
+                "control-id": "cm-3",
+                "description": "Repository ruleset and security settings enforce: GH-01 Changes to the default branch require a pull request; GH-02 At least one approving review is required; GH-03 New commits dismiss earlier approvals; GH-04 Code owners must review changes to files they own; GH-07 Required status checks must pass before merge. Verified daily by the settings check.",
+                "props": [
+                  {
+                    "name": "implementation-status",
+                    "value": "implemented"
+                  }
+                ]
+              },
+              {
+                "uuid": "f1730956-220b-5ec6-99f9-1b9604a9d3cc",
+                "control-id": "cm-5",
+                "description": "Repository ruleset and security settings enforce: GH-01 Changes to the default branch require a pull request; GH-04 Code owners must review changes to files they own; GH-05 Force pushes to the default branch are blocked; GH-06 Deleting the default branch is blocked. Verified daily by the settings check.",
+                "props": [
+                  {
+                    "name": "implementation-status",
+                    "value": "implemented"
+                  }
+                ]
+              },
+              {
+                "uuid": "bf8c7575-2e2e-5dae-86ae-9325a169d75f",
+                "control-id": "ia-5",
+                "description": "Repository ruleset and security settings enforce: GH-08 Secret scanning is enabled; GH-09 Secret scanning push protection is enabled. Verified daily by the settings check.",
+                "props": [
+                  {
+                    "name": "implementation-status",
+                    "value": "implemented"
+                  }
+                ]
+              },
+              {
+                "uuid": "c22b9f79-c2d2-5264-95bc-739281d4f820",
+                "control-id": "ra-5",
+                "description": "Repository ruleset and security settings enforce: GH-10 Dependabot alerts are enabled. Verified daily by the settings check.",
+                "props": [
+                  {
+                    "name": "implementation-status",
+                    "value": "implemented"
+                  }
+                ]
+              },
+              {
+                "uuid": "895f73e2-a15e-52f1-b5a5-b94c9a4c0e84",
+                "control-id": "sa-11",
+                "description": "Repository ruleset and security settings enforce: GH-07 Required status checks must pass before merge. Verified daily by the settings check.",
+                "props": [
+                  {
+                    "name": "implementation-status",
+                    "value": "implemented"
+                  }
+                ]
+              },
+              {
+                "uuid": "0f6e5045-8d52-571b-b6b0-2b89399b2230",
+                "control-id": "si-2",
+                "description": "Repository ruleset and security settings enforce: GH-10 Dependabot alerts are enabled. Verified daily by the settings check.",
+                "props": [
+                  {
+                    "name": "implementation-status",
+                    "value": "implemented"
+                  }
+                ]
+              },
+              {
+                "uuid": "f4e58aa7-6d47-58cc-9424-c8562ea0aa6b",
+                "control-id": "si-4",
+                "description": "Repository ruleset and security settings enforce: GH-08 Secret scanning is enabled. Verified daily by the settings check.",
+                "props": [
+                  {
+                    "name": "implementation-status",
+                    "value": "implemented"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

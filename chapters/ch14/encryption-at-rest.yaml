@@ -1,0 +1,34 @@
+# Decomposing one requirement into checkable rules (author's pattern).
+requirement:
+  id: NG-POL-ENC-01
+  source: Northgate Information Security Policy, section 7.2
+  text: Data stored by production systems must be encrypted at rest using
+    customer-managed keys.
+  supports: [SC-28, SC-28(1), SC-12]
+rules:
+  - id: ENC-01
+    statement: Every S3 bucket has default encryption using aws:kms.
+    check: AWS-SC28-01            # Project 2
+    preventive: policy/terraform/s3.rego   # Chapter 15
+    frequency: daily and on every Terraform plan
+  - id: ENC-02
+    statement: EBS encryption by default is enabled in every in-scope region.
+    check: AWS-SC28-02
+    frequency: daily
+  - id: ENC-03
+    statement: Every RDS instance and snapshot is encrypted with a customer-managed key.
+    check: null                   # not yet automated
+    manual_procedure: Quarterly review of RDS console export by platform engineering.
+    frequency: quarterly
+evidence:
+  - type: storage-encryption-scan
+    max_age_days: 2
+  - type: rds-encryption-review
+    max_age_days: 100
+owner:
+  control: platform-engineering
+  check: grc-engineering
+  exception_approver: isso
+not_automated:
+  - Key policies restrict decryption to approved roles.
+  - Key rotation is enabled and keys are scheduled for deletion only through change control.

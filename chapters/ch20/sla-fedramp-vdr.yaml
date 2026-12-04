@@ -1,0 +1,24 @@
+# FedRAMP Consolidated Rules for 2026, VDR-TFR-PVR, as published
+# on fedramp.gov in December 2026. Hours, counted from evaluation.
+# Check the live rule before relying on these numbers.
+
+model: fedramp_vdr
+class: B
+
+classes:
+  A: &class_ab
+    pain-5: {lev_irv: 96, lev_nirv: 192, nlev: 768}
+    pain-4: {lev_irv: 192, lev_nirv: 768, nlev: 1536}
+    pain-3: {lev_irv: 768, lev_nirv: 1536, nlev: 4608}
+    pain-2: {lev_irv: 2304, lev_nirv: 3840, nlev: 4608}
+  B: *class_ab
+  C:
+    pain-5: {lev_irv: 48, lev_nirv: 96, nlev: 384}
+    pain-4: {lev_irv: 96, lev_nirv: 192, nlev: 1536}
+    pain-3: {lev_irv: 384, lev_nirv: 768, nlev: 3072}
+    pain-2: {lev_irv: 1152, lev_nirv: 3072, nlev: 4608}
+  D:
+    pain-5: {lev_irv: 12, lev_nirv: 24, nlev: 192}
+    pain-4: {lev_irv: 48, lev_nirv: 192, nlev: 768}
+    pain-3: {lev_irv: 192, lev_nirv: 384, nlev: 1536}
+    pain-2: {lev_irv: 576, lev_nirv: 2304, nlev: 4608}

@@ -1,0 +1,2 @@
+# Used in the Chapter 12 exercise to make the dependency gate fail.
+requests==2.31.0

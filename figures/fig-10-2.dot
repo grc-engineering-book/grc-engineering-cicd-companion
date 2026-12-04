@@ -1,0 +1,17 @@
+digraph ssdf {
+  graph [rankdir=TB, bgcolor="white", fontname="Helvetica", pad=0.3, nodesep=0.3, ranksep=0.9, dpi=200];
+  node  [shape=box, style="rounded,filled", fillcolor="white", color="#555555", fontname="Helvetica", fontsize=15, margin="0.15,0.1"];
+  edge  [color="#888888", arrowhead=none, penwidth=1.3];
+  p1 [label="Plan and\nrequirements"]; p2 [label="Design"]; p3 [label="Implement"]; p4 [label="Build and\ntest"]; p5 [label="Release and\ndeploy"]; p6 [label="Operate and\nmaintain"];
+  {rank=same; p1 -> p2 -> p3 -> p4 -> p5 -> p6 [arrowhead=normal, color="#555555", penwidth=1];}
+  po [label="PO  Prepare the Organization\nrequirements, roles,\ntoolchains, check criteria", fillcolor="#DCE9F7", color="#1F5FA8"];
+  pw [label="PW  Produce Well-Secured Software\nsecure design, code review,\nSAST, dependency and secret scans", fillcolor="#FFF3D6", color="#B7791F"];
+  ps [label="PS  Protect the Software\nprotected branches, signing,\nprovenance, archived releases", fillcolor="#E6F4EA", color="#2E7D32"];
+  rv [label="RV  Respond to Vulnerabilities\nmonitoring, triage,\nremediation, root cause", fillcolor="#FBE3E0", color="#B23B2E"];
+  {rank=same; po; pw; ps; rv}
+  p1 -> po; p2 -> po;
+  p2 -> pw; p3 -> pw; p4 -> pw;
+  p3 -> ps; p5 -> ps;
+  p6 -> rv; p5 -> rv [style=dashed];
+  po -> pw -> ps -> rv [style=invis];
+}

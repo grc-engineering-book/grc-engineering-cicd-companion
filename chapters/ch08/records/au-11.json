@@ -1,0 +1,19 @@
+{
+  "control_id": "AU-11",
+  "title": "Audit Record Retention",
+  "status": "implemented",
+  "implementation_statement": "Audit logs are retained for one year online and six additional years in archive storage.",
+  "responsible_roles": [
+    "sre"
+  ],
+  "automated_checks": [
+    "LOG-03"
+  ],
+  "evidence": [
+    {
+      "type": "retention-config-scan",
+      "max_age_days": 7
+    }
+  ],
+  "last_reviewed": "2026-05-14"
+}

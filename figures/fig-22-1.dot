@@ -1,0 +1,19 @@
+digraph tf {
+  graph [rankdir=TB, bgcolor="white", fontname="Helvetica", pad=0.3, nodesep=0.35, ranksep=0.45, dpi=200];
+  node  [shape=box, style="rounded,filled", fillcolor="white", color="#555555", fontname="Helvetica", fontsize=14, margin="0.18,0.09"];
+  edge  [color="#555555", arrowsize=0.7, fontname="Helvetica", fontsize=12];
+  pr [label="Pull request\nchanges infra/", fillcolor="#DCE9F7", color="#1F5FA8"];
+  plan [label="Plan job\nread-only role, fmt, validate,\nplan, show -json"];
+  pol [label="Conftest\nChapter 15 policies", fillcolor="#FFF3D6", color="#B7791F"];
+  sum [label="Plan summary\nPR comment, destroy check"];
+  rev [label="Code owner review\nruleset requires approval"];
+  merge [label="Merge to main"];
+  plan2 [label="Plan job on main\nsaved plan + SHA-256"];
+  appr [label="production environment\nrequired reviewer approves", fillcolor="#FBE3E0", color="#B23B2E"];
+  apply [label="Apply job\napply role, verify hash,\napply saved plan", fillcolor="#E6F4EA", color="#2E7D32"];
+  drift [label="Nightly drift check\nrefresh-only plan"];
+  pr -> plan -> pol -> sum -> rev -> merge -> plan2 -> appr -> apply;
+  apply -> drift [style=dashed, label=" state"];
+  {rank=same; plan; pol; sum}
+  {rank=same; merge; plan2; appr}
+}

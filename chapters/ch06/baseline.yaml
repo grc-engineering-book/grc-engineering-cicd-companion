@@ -1,0 +1,47 @@
+# Northgate repository security baseline (author's pattern).
+# Each requirement names the controls it supports and the evidence field it reads.
+version: 1
+applies_to: production repositories
+requirements:
+  - id: GH-01
+    title: Changes to the default branch require a pull request
+    controls: [CM-3, CM-5]
+    rule: pull_request_required
+  - id: GH-02
+    title: At least one approving review is required
+    controls: [CM-3]
+    rule: min_approvals
+    value: 1
+  - id: GH-03
+    title: New commits dismiss earlier approvals
+    controls: [CM-3]
+    rule: dismiss_stale_reviews
+  - id: GH-04
+    title: Code owners must review changes to files they own
+    controls: [CM-3, CM-5]
+    rule: code_owner_review
+  - id: GH-05
+    title: Force pushes to the default branch are blocked
+    controls: [CM-5, AU-9]
+    rule: block_force_push
+  - id: GH-06
+    title: Deleting the default branch is blocked
+    controls: [CM-5]
+    rule: block_deletion
+  - id: GH-07
+    title: Required status checks must pass before merge
+    controls: [CM-3, SA-11]
+    rule: required_status_checks
+    value: [test]
+  - id: GH-08
+    title: Secret scanning is enabled
+    controls: [IA-5, SI-4]
+    rule: secret_scanning
+  - id: GH-09
+    title: Secret scanning push protection is enabled
+    controls: [IA-5]
+    rule: push_protection
+  - id: GH-10
+    title: Dependabot alerts are enabled
+    controls: [RA-5, SI-2]
+    rule: dependabot_alerts

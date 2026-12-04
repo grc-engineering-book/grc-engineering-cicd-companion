@@ -1,0 +1,7 @@
+# Last matching pattern wins. Teams must have write access to the repository.
+*                       @northgate/grc-engineering
+/controls/              @northgate/grc-analysts @northgate/grc-engineering
+/policies/              @northgate/grc-engineering @northgate/platform
+/evidence/              @northgate/grc-leads
+/.github/               @northgate/grc-leads
+/CODEOWNERS             @northgate/grc-leads

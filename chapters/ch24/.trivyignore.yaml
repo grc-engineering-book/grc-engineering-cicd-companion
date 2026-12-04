@@ -1,0 +1,19 @@
+misconfigurations:
+  - id: KSV-0011
+    paths: ["k8s/deployment.yaml"]
+    statement: >-
+      EXC-0014. No CPU limit by design: limits cause throttling under
+      burst load. Memory is limited; CPU requests are set.
+    expired_at: 2027-06-30
+  - id: KSV-0125
+    paths: ["k8s/deployment.yaml"]
+    statement: >-
+      EXC-0015. Trivy's default trusted registry list does not include
+      ghcr.io. Registry allowlisting is enforced at admission instead.
+    expired_at: 2027-06-30
+  - id: DS-0026
+    paths: ["app/Dockerfile"]
+    statement: >-
+      EXC-0016. Kubernetes ignores Docker HEALTHCHECK. Liveness and
+      readiness probes are defined in k8s/deployment.yaml.
+    expired_at: 2027-06-30

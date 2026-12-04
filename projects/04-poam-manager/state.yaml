@@ -1,0 +1,16 @@
+# People-maintained POA&M fields. The tool adds `registry`, `next_id`
+# and `due_history`; edit only `items`.
+items:
+  VULN-e682530f4fc9d5f7:
+    poc: tomas.rivera
+    resources: 2 engineer-days
+    plan: Parameterize the search query; add a regression test.
+    milestones:
+      - {date: "2026-12-12", description: Fix merged to main}
+      - {date: "2026-12-16", description: Deployed and verified by scan}
+    controls: [SI-10, SI-2, RA-5]
+  VULN-e67808cc78972ae4:
+    poc: ravi.menon
+    plan: Upgrade the base image package; vendor fix released.
+    milestones:
+      - {date: "2026-12-11", description: Base image rebuilt}

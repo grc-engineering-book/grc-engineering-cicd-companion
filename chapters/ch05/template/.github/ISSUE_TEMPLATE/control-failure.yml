@@ -1,0 +1,37 @@
+name: Control check failure
+description: Record a failed automated control check and its remediation
+title: "[Check failure] "
+labels: ["control-failure"]
+body:
+  - type: input
+    id: check_id
+    attributes:
+      label: Check ID
+      placeholder: gh-branch-protection-001
+    validations:
+      required: true
+  - type: input
+    id: controls
+    attributes:
+      label: Controls affected
+      placeholder: CM-3, CM-5
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: Observed result
+      description: Paste the failing evidence record.
+      render: json
+    validations:
+      required: true
+  - type: dropdown
+    id: disposition
+    attributes:
+      label: Planned disposition
+      options:
+        - Remediate
+        - Request exception
+        - False positive
+    validations:
+      required: true

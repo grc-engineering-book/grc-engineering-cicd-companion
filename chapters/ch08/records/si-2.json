@@ -1,0 +1,20 @@
+{
+  "control_id": "SI-2",
+  "title": "Flaw Remediation",
+  "status": "implemented",
+  "implementation_statement": "Vulnerabilities are remediated within severity-based timeframes; overdue items become POA&M entries.",
+  "responsible_roles": [
+    "platform-engineering",
+    "security-engineering"
+  ],
+  "automated_checks": [
+    "VUL-02"
+  ],
+  "evidence": [
+    {
+      "type": "remediation-report",
+      "max_age_days": 8
+    }
+  ],
+  "last_reviewed": "2026-05-14"
+}

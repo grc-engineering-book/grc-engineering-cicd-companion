@@ -1,0 +1,49 @@
+# Crosswalk from automated checks to several frameworks (author's pattern).
+# relationship values follow NIST IR 8477 set-theory terms, read as
+# "the check's coverage is <relationship> the target requirement".
+# Confirm every row against the current framework text before relying on it.
+frameworks:
+  nist-800-53r5: NIST SP 800-53 Rev. 5 (Release 5.2.0)
+  iso27001-2022: ISO/IEC 27001:2022 Annex A
+  soc2-tsc: AICPA Trust Services Criteria (2017, revised points of focus 2022)
+  cis-v8.1: CIS Critical Security Controls v8.1
+  pci-dss-4.0.1: PCI DSS v4.0.1
+  nist-800-171r2: NIST SP 800-171 Rev. 2 (CMMC Level 2)
+checks:
+  - check: AWS-IA2-01
+    summary: Console IAM users have MFA
+    maps:
+      - {framework: nist-800-53r5, id: IA-2(1), relationship: subset-of, coverage: 0.6,
+         note: Covers IAM console users in one account; not federated users, other systems or the identity provider.}
+      - {framework: iso27001-2022, id: A.8.5, relationship: subset-of, coverage: 0.3,
+         note: A.8.5 secure authentication is broader than MFA on one platform.}
+      - {framework: soc2-tsc, id: CC6.1, relationship: subset-of, coverage: 0.2,
+         note: CC6.1 covers logical access security as a whole.}
+      - {framework: cis-v8.1, id: "6.5", relationship: intersects-with, coverage: 0.5,
+         note: CIS 6.5 targets administrative access; this check covers all console users but only in AWS IAM.}
+      - {framework: pci-dss-4.0.1, id: 8.4.1, relationship: intersects-with, coverage: 0.4,
+         note: PCI scope is administrative access into the CDE; depends on what this account holds.}
+      - {framework: nist-800-171r2, id: 3.5.3, relationship: subset-of, coverage: 0.3,
+         note: 3.5.3 requires MFA for privileged and network access to non-privileged accounts.}
+  - check: AWS-SC28-01
+    summary: S3 buckets encrypted with KMS by default
+    maps:
+      - {framework: nist-800-53r5, id: SC-28(1), relationship: subset-of, coverage: 0.5,
+         note: One storage service; key management (SC-12) not verified.}
+      - {framework: iso27001-2022, id: A.8.24, relationship: subset-of, coverage: 0.2,
+         note: A.8.24 use of cryptography includes rules and key management.}
+      - {framework: cis-v8.1, id: "3.11", relationship: subset-of, coverage: 0.4,
+         note: CIS 3.11 covers sensitive data at rest on all storage.}
+      - {framework: pci-dss-4.0.1, id: "3.5.1", relationship: intersects-with, coverage: 0.2,
+         note: PCI requires PAN to be rendered unreadable; disk or bucket encryption alone has specific limits under 3.5.1.2.}
+      - {framework: nist-800-171r2, id: 3.13.16, relationship: subset-of, coverage: 0.4,
+         note: Protect CUI at rest; applies only if the buckets hold CUI.}
+  - check: GH-04
+    summary: Code owner review required on the default branch
+    maps:
+      - {framework: nist-800-53r5, id: CM-3, relationship: subset-of, coverage: 0.3,
+         note: Shows review is enforced for code; CM-3 also needs change types, records and a change board or equivalent.}
+      - {framework: iso27001-2022, id: A.8.32, relationship: subset-of, coverage: 0.3,
+         note: Change management procedures still required.}
+      - {framework: soc2-tsc, id: CC8.1, relationship: subset-of, coverage: 0.3,
+         note: CC8.1 covers authorization, design, testing and approval of changes.}

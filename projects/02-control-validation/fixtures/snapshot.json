@@ -1,0 +1,103 @@
+{
+  "account_id": "123456789012",
+  "collected_at": "2026-06-09T12:00:00Z",
+  "collector": "projects/02-control-validation/validator/collect_aws.py",
+  "iam_users": [
+    {
+      "user_name": "alice",
+      "created": "2026-05-01T09:12:00Z",
+      "password_last_used": "2026-06-08T16:41:00Z",
+      "console_access": true,
+      "mfa_devices": 1,
+      "access_keys": []
+    },
+    {
+      "user_name": "bob",
+      "created": "2025-09-15T14:30:00Z",
+      "password_last_used": null,
+      "console_access": true,
+      "mfa_devices": 0,
+      "access_keys": []
+    },
+    {
+      "user_name": "svc-etl",
+      "created": "2025-11-03T10:00:00Z",
+      "password_last_used": null,
+      "console_access": false,
+      "mfa_devices": 0,
+      "access_keys": [
+        {
+          "id_suffix": "LR3T",
+          "status": "Active",
+          "created": "2025-11-03T10:05:00Z"
+        }
+      ]
+    }
+  ],
+  "s3_buckets": [
+    {
+      "name": "ng-evidence",
+      "sse_algorithm": "aws:kms"
+    },
+    {
+      "name": "ng-exports-tmp",
+      "sse_algorithm": null
+    },
+    {
+      "name": "ng-cloudtrail-logs",
+      "sse_algorithm": null
+    }
+  ],
+  "regions": {
+    "us-east-1": {
+      "cloudtrail": [
+        {
+          "name": "org-trail",
+          "multi_region": true,
+          "logging": true
+        }
+      ],
+      "security_groups": [
+        {
+          "group_id": "sg-fae4589e61976d251",
+          "name": "default",
+          "inbound": []
+        },
+        {
+          "group_id": "sg-7f5c5ce5391a2968f",
+          "name": "default",
+          "inbound": []
+        },
+        {
+          "group_id": "sg-12d7a2e902838214f",
+          "name": "db-legacy",
+          "inbound": [
+            {
+              "protocol": "tcp",
+              "from_port": 5432,
+              "to_port": 5432,
+              "cidrs": [
+                "0.0.0.0/0"
+              ]
+            }
+          ]
+        },
+        {
+          "group_id": "sg-1710b0fedaef583bf",
+          "name": "web",
+          "inbound": [
+            {
+              "protocol": "tcp",
+              "from_port": 443,
+              "to_port": 443,
+              "cidrs": [
+                "0.0.0.0/0"
+              ]
+            }
+          ]
+        }
+      ],
+      "ebs_encryption_by_default": false
+    }
+  }
+}

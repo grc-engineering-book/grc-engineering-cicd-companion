@@ -1,0 +1,19 @@
+{
+  "control_id": "SC-28",
+  "title": "Protection of Information at Rest",
+  "status": "implemented",
+  "implementation_statement": "Storage buckets, database volumes and backups use provider-managed encryption with customer-managed keys.",
+  "responsible_roles": [
+    "platform-engineering"
+  ],
+  "automated_checks": [
+    "ENC-01"
+  ],
+  "evidence": [
+    {
+      "type": "storage-encryption-scan",
+      "max_age_days": 2
+    }
+  ],
+  "last_reviewed": "2026-05-14"
+}

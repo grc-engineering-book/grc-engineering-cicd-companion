@@ -1,0 +1,23 @@
+# Every scheduled job that produces evidence, and how fresh its last
+# successful run must be. max_age_hours includes a grace period.
+collectors:
+  - name: evidence-daily
+    repo: northgate-demo/grc-evidence
+    workflow: collect-evidence.yml
+    max_age_hours: 30
+    controls: [AC-2, SC-28]
+  - name: repo-settings
+    repo: northgate-demo/grc-evidence
+    workflow: collect-repo-settings.yml
+    max_age_hours: 30
+    controls: [CM-3, CM-6]
+  - name: remediation-sync
+    repo: northgate-demo/grc-evidence
+    workflow: remediation-sync.yml
+    max_age_hours: 30
+    controls: [RA-5, SI-2, CA-5]
+  - name: quarterly-access-review
+    repo: northgate-demo/grc-evidence
+    workflow: access-review-reminder.yml
+    max_age_hours: 2232
+    controls: [AC-2]

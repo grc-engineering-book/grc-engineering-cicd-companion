@@ -1,0 +1,19 @@
+digraph cac {
+  graph [rankdir=TB, bgcolor="white", fontname="Helvetica", pad=0.3, nodesep=0.35, ranksep=0.5, dpi=200];
+  node  [shape=box, style="rounded,filled", fillcolor="white", color="#555555", fontname="Helvetica", fontsize=14, margin="0.18,0.09"];
+  edge  [color="#555555", arrowsize=0.7, fontname="Helvetica", fontsize=12];
+  req [label="Requirement\npolicy text, control, parameters", fillcolor="#DCE9F7", color="#1F5FA8"];
+  dec [label="Decomposition\nrules, scope, owners, not-automated list"];
+  pre [label="Preventive policy\nRego on Terraform plan", fillcolor="#FFF3D6", color="#B7791F"];
+  det [label="Detective check\nscheduled API collection", fillcolor="#FFF3D6", color="#B7791F"];
+  man [label="Manual procedure\nperson, frequency, record"];
+  res [label="Result record\npass, fail, unknown; not_proven"];
+  ev [label="Evidence store\nhashed, dated, by control", fillcolor="#E6F4EA", color="#2E7D32"];
+  osc [label="OSCAL\nassessment results, POA&M"];
+  rem [label="Remediation or exception\nowner, due date, expiry", fillcolor="#FBE3E0", color="#B23B2E"];
+  req -> dec; dec -> pre; dec -> det; dec -> man;
+  pre -> res; det -> res; man -> ev [label=" signed record"];
+  res -> ev; ev -> osc; res -> rem [label=" fail"];
+  {rank=same; pre; det; man}
+  {rank=same; osc; rem}
+}

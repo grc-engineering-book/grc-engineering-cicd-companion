@@ -1,0 +1,26 @@
+digraph lifecycle {
+  graph [rankdir=TB, bgcolor="white", fontname="Helvetica", pad=0.3, nodesep=0.35, ranksep=0.32, dpi=200];
+  node  [shape=box, style="rounded,filled", fillcolor="white", color="#555555", fontname="Helvetica", fontsize=14, margin="0.2,0.09", width=3.6];
+  edge  [color="#555555", arrowsize=0.7, fontname="Helvetica", fontsize=12];
+  s1 [label="1  Source\ncommit, pull request"];
+  s2 [label="2  Build and test\npinned dependencies, unit tests"];
+  s3 [label="3  Security analysis\nSAST, dependencies, secrets"];
+  g1 [shape=diamond, style=filled, fillcolor="#FFF3D6", color="#B7791F", label="4  Gate\nthresholds met?", width=2.6, height=1.1];
+  s5 [label="5  Package\nartifact, manifest, signature"];
+  s6 [label="6  Deploy to staging\nsame artifact"];
+  g2 [shape=diamond, style=filled, fillcolor="#FFF3D6", color="#B7791F", label="7  Approve\nrequired reviewer", width=2.6, height=1.1];
+  s8 [label="8  Deploy to production\nOIDC credentials", fillcolor="#DCE9F7", color="#1F5FA8"];
+  s9 [label="9  Verify\nsmoke tests, monitoring"];
+  stop [label="Stop: fix or record\nan approved exception", fillcolor="#FBE3E0", color="#B23B2E", width=2.4];
+  rec [shape=note, label="Every stage writes a record:\ncommit SHA, run ID, results,\napprover, timestamps", fillcolor="#F4F4F4", width=2.6];
+  s1 -> s2 -> s3 -> g1;
+  g1 -> s5 [label=" pass"];
+  g1 -> stop [label=" fail"];
+  s5 -> s6 -> g2;
+  g2 -> s8 [label=" approved"];
+  g2 -> stop [label=" rejected"];
+  s8 -> s9;
+  {rank=same; g1; stop}
+  {rank=same; s6; rec}
+  rec -> s6 [style=invis];
+}

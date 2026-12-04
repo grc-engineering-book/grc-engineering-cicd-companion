@@ -1,0 +1,14 @@
+{
+  "id": "EXC-0007",
+  "check_id": "AWS-SC28-01",
+  "control_ids": ["SC-28(1)"],
+  "scope": "s3://ng-cloudtrail-logs only",
+  "justification": "CloudTrail log bucket uses SSE-S3 until the organization trail migrates to the logging account's KMS key in Q3.",
+  "compensating_controls": ["Bucket policy restricts access to the logging account", "Object Lock in compliance mode"],
+  "risk_rating": "low",
+  "requested_by": "ravi.menon",
+  "approved_by": "leah.brandt (ISSO)",
+  "approved_on": "2026-05-20",
+  "expires": "2026-09-30",
+  "poam_id": "POAM-118"
+}

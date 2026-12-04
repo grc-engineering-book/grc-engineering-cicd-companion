@@ -1,0 +1,18 @@
+{"EvaluationResults": [
+  {"EvaluationResultIdentifier": {"EvaluationResultQualifier": {
+     "ConfigRuleName": "s3-bucket-server-side-encryption-enabled",
+     "ResourceType": "AWS::S3::Bucket", "ResourceId": "northgate-claims-production"}},
+   "ComplianceType": "COMPLIANT", "ResultRecordedTime": "2026-11-30T04:12:09Z"},
+  {"EvaluationResultIdentifier": {"EvaluationResultQualifier": {
+     "ConfigRuleName": "s3-bucket-server-side-encryption-enabled",
+     "ResourceType": "AWS::S3::Bucket", "ResourceId": "northgate-demo-scratch"}},
+   "ComplianceType": "NON_COMPLIANT", "ResultRecordedTime": "2026-11-30T04:12:09Z"},
+  {"EvaluationResultIdentifier": {"EvaluationResultQualifier": {
+     "ConfigRuleName": "s3-bucket-server-side-encryption-enabled",
+     "ResourceType": "AWS::S3::Bucket", "ResourceId": "northgate-logs-archive"}},
+   "ComplianceType": "INSUFFICIENT_DATA", "ResultRecordedTime": "2026-11-30T04:12:09Z"},
+  {"EvaluationResultIdentifier": {"EvaluationResultQualifier": {
+     "ConfigRuleName": "s3-bucket-server-side-encryption-enabled",
+     "ResourceType": "AWS::S3::Bucket", "ResourceId": "northgate-deleted-bucket"}},
+   "ComplianceType": "NOT_APPLICABLE", "ResultRecordedTime": "2026-11-30T04:12:09Z"}
+]}

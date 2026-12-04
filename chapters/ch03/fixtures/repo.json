@@ -1,0 +1,16 @@
+{
+  "id": 123456789,
+  "name": "claims-ingest",
+  "full_name": "northgate-demo/claims-ingest",
+  "private": false,
+  "visibility": "public",
+  "default_branch": "main",
+  "archived": false,
+  "pushed_at": "2026-06-08T21:44:10Z",
+  "license": {"key": "mit", "spdx_id": "MIT", "name": "MIT License"},
+  "security_and_analysis": {
+    "secret_scanning": {"status": "enabled"},
+    "secret_scanning_push_protection": {"status": "enabled"},
+    "dependabot_security_updates": {"status": "disabled"}
+  }
+}

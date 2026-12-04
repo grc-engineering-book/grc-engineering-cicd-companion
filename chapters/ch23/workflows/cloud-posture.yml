@@ -1,0 +1,86 @@
+name: cloud-posture
+
+on:
+  schedule:
+    - cron: "37 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  aws:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment: posture
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
+        with:
+          role-to-assume: ${{ vars.AWS_POSTURE_ROLE_ARN }}
+          aws-region: us-east-1
+      - name: Export AWS Config results
+        run: |
+          mkdir -p out
+          for rule in s3-bucket-server-side-encryption-enabled \
+                      s3-bucket-level-public-access-prohibited \
+                      iam-user-mfa-enabled cloudtrail-enabled; do
+            aws configservice get-compliance-details-by-config-rule \
+              --config-rule-name "$rule" --output json \
+              > "out/aws-$rule.json"
+          done
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: posture-aws
+          path: out/
+          retention-days: 7
+
+  azure:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment: posture
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: azure/login@a641126d1b8aa4d1fa005f4f92df94a3a4c4c906 # v3.1.0
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - name: Export Azure Policy state
+        run: |
+          mkdir -p out
+          az policy state list --all --output json > out/azure.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: posture-azure
+          path: out/
+          retention-days: 7
+
+  gcp:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment: posture
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3.0.0
+        with:
+          workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER }}
+          service_account: ${{ vars.GCP_POSTURE_SA }}
+      - name: Export Security Command Center findings
+        env:
+          ORG: ${{ vars.GCP_ORG_ID }}
+        run: |
+          mkdir -p out
+          gcloud scc findings list "organizations/${ORG}" \
+            --location=global --format=json > out/gcp.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: posture-gcp
+          path: out/
+          retention-days: 7

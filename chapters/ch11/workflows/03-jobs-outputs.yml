@@ -1,0 +1,50 @@
+name: collect-then-report
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  collect:
+    runs-on: ubuntu-24.04
+    outputs:
+      gap_count: ${{ steps.gaps.outputs.count }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r requirements.txt
+      - name: Find evidence gaps
+        id: gaps
+        working-directory: chapters/ch09
+        run: |
+          set +e
+          python -m grctools.evidence_gaps fixtures/controls \
+            fixtures/evidence_index.json --as-of 2026-06-09 > gaps.json
+          set -e
+          count=$(python -c "import json;print(len(json.load(open('gaps.json'))))")
+          echo "count=$count" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: gaps
+          path: chapters/ch09/gaps.json
+          retention-days: 30
+
+  report:
+    needs: collect
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: gaps
+      - name: Report
+        env:
+          GAP_COUNT: ${{ needs.collect.outputs.gap_count }}
+        run: |
+          echo "Evidence gaps found: $GAP_COUNT" >> "$GITHUB_STEP_SUMMARY"
+          cat gaps.json

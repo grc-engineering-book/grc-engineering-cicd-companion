@@ -1,0 +1,19 @@
+{
+  "control_id": "AU-2",
+  "title": "Event Logging",
+  "status": "implemented",
+  "implementation_statement": "Cloud API activity, identity provider sign-ins and application audit events are logged and forwarded to the central log platform.",
+  "responsible_roles": [
+    "sre"
+  ],
+  "automated_checks": [
+    "LOG-01"
+  ],
+  "evidence": [
+    {
+      "type": "logging-config-scan",
+      "max_age_days": 2
+    }
+  ],
+  "last_reviewed": "2026-05-14"
+}

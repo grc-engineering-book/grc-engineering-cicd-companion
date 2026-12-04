@@ -1,0 +1,20 @@
+digraph sc {
+  graph [rankdir=TB, bgcolor="white", fontname="Helvetica", pad=0.3, nodesep=0.35, ranksep=0.45, dpi=200];
+  node  [shape=box, style="rounded,filled", fillcolor="white", color="#555555", fontname="Helvetica", fontsize=14, margin="0.18,0.09"];
+  edge  [color="#555555", arrowsize=0.7, fontname="Helvetica", fontsize=12];
+  src [label="Source\nprotected branch, reviewed PRs,\nsigned tag", fillcolor="#DCE9F7", color="#1F5FA8"];
+  deps [label="Dependencies\npinned versions, hashes,\nSHA-pinned actions"];
+  build [label="Build\nephemeral runner,\nisolated workflow"];
+  img [label="Artifact\nimage digest"];
+  sbom [label="SBOM\nCycloneDX, enriched,\nminimum elements checked", fillcolor="#FFF3D6", color="#B7791F"];
+  prov [label="Provenance\nSLSA predicate,\nSigstore signature", fillcolor="#FFF3D6", color="#B7791F"];
+  reg [label="Registry\nimage + attestations"];
+  ver [label="Verify\ngh attestation verify,\nadmission policy", fillcolor="#E6F4EA", color="#2E7D32"];
+  run [label="Deploy\nonly verified digests"];
+  src -> build; deps -> build; build -> img;
+  img -> sbom; img -> prov;
+  sbom -> reg; prov -> reg; img -> reg;
+  reg -> ver -> run;
+  {rank=same; src; deps}
+  {rank=same; sbom; prov}
+}

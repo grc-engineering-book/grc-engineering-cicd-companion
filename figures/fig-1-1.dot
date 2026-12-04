@@ -1,0 +1,25 @@
+digraph twopaths {
+  graph [rankdir=TB, bgcolor="white", fontname="Helvetica", pad=0.3, nodesep=0.6, ranksep=0.35, dpi=200, newrank=true];
+  node  [shape=box, style="rounded,filled", fillcolor="white", color="#555555", fontname="Helvetica", fontsize=14, margin="0.15,0.1"];
+  edge  [color="#555555", arrowsize=0.7];
+
+  subgraph cluster_manual {
+    label="Manual path\nabout two weeks per request"; fontsize=15; fontname="Helvetica-Bold"; color="#999999"; style=rounded;
+    m1 [label="Analyst sends\nevidence request"];
+    m2 [label="Engineer exports\ndata or screenshot"];
+    m3 [label="Analyst asks\nfor missing date"];
+    m4 [label="File saved to\nshared folder"];
+    m5 [label="Assessor asks\nfollow-up question", fillcolor="#FBE3E0", color="#B23B2E"];
+    m1 -> m2 -> m3 -> m4 -> m5;
+  }
+  subgraph cluster_auto {
+    label="Automated path\nminutes per request, every day covered"; fontsize=15; fontname="Helvetica-Bold"; color="#1F5FA8"; style=rounded;
+    a1 [label="Baseline in Git;\nreviewed pull requests"];
+    a2 [label="Nightly workflow\nreads repo and cloud APIs"];
+    a3 [label="JSON record with\ntimestamp and hash"];
+    a4 [label="Evidence store\nindexed by control"];
+    a5 [label="Assessor picks\nany date", fillcolor="#DCE9F7", color="#1F5FA8"];
+    a1 -> a2 -> a3 -> a4 -> a5;
+  }
+  {rank=same; m1; a1}
+}

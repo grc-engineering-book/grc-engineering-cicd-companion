@@ -1,0 +1,67 @@
+name: poam-monthly
+
+on:
+  schedule:
+    - cron: "41 12 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment: evidence
+    permissions:
+      contents: write
+      pull-requests: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - run: pip install PyYAML==6.0.3 jsonschema==4.26.0 regex==2026.12.2
+      - uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
+        with:
+          role-to-assume: ${{ vars.POAM_ROLE_ARN }}
+          aws-region: us-east-1
+      - name: Fetch inputs
+        env:
+          BUCKET: ${{ vars.EVIDENCE_BUCKET }}
+        run: |
+          aws s3 cp "s3://${BUCKET}/remediation/items.json" items.json
+          latest=$(aws s3 ls "s3://${BUCKET}/validation/" \
+            | awk '{print $2}' | sort | tail -1)
+          aws s3 cp "s3://${BUCKET}/validation/${latest}assessment-results.json" ar.json
+          aws s3 cp "s3://${BUCKET}/poam/poam.csv" previous.csv || true
+      - name: Build POA&M
+        run: |
+          python -m poam.cli --items items.json --assessment ar.json \
+            --rules rules.yaml --state state.yaml --previous previous.csv \
+            --out out --system-id northgate-claims \
+            | tee -a "$GITHUB_STEP_SUMMARY"
+          python -m poam.schema_check schemas/oscal_poam_schema.json \
+            out/poam.oscal.json
+      - name: Store outputs
+        env:
+          BUCKET: ${{ vars.EVIDENCE_BUCKET }}
+        run: |
+          aws s3 cp out/poam.csv "s3://${BUCKET}/poam/poam.csv"
+          aws s3 cp out/poam.oscal.json "s3://${BUCKET}/poam/poam.oscal.json"
+      - name: Propose updated ID registry
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git diff --quiet state.yaml && exit 0
+          branch="poam/$(date -u +%Y-%m)"
+          gh auth setup-git
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git commit -am "POA&M registry update $(date -u +%F)"
+          git push origin "$branch"
+          gh pr create --fill --base main --head "$branch"

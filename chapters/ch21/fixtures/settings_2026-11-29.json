@@ -1,0 +1,7 @@
+{"repository": "northgate-demo/claims-ingest",
+ "security_and_analysis": {"secret_scanning": {"status": "enabled"},
+                           "secret_scanning_push_protection": {"status": "enabled"}},
+ "ruleset_main": {"required_approving_review_count": 2,
+                  "require_code_owner_review": true,
+                  "bypass_actors": ["release-managers"]},
+ "default_workflow_permissions": "read"}

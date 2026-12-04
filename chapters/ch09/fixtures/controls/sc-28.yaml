@@ -1,0 +1,8 @@
+control_id: SC-28
+title: Protection of Information at Rest
+status: partially-implemented
+implementation_statement: ""
+responsible_roles: []
+evidence:
+  - type: storage-encryption-scan
+    max_age_days: 2

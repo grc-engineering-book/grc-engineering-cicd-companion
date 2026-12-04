@@ -1,0 +1,25 @@
+name: nightly-evidence
+
+on:
+  schedule:
+    - cron: "41 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  evidence:
+    uses: ./.github/workflows/04-reusable-evidence.yml
+    with:
+      controls-dir: fixtures/controls
+      evidence-index: fixtures/evidence_index.json
+
+  alert:
+    needs: evidence
+    if: needs.evidence.outputs.gap-count != '0'
+    runs-on: ubuntu-24.04
+    steps:
+      - env:
+          GAPS: ${{ needs.evidence.outputs.gap-count }}
+        run: echo "::warning::$GAPS evidence gaps found"

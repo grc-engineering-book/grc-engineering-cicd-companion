@@ -1,0 +1,56 @@
+name: validate-controls
+
+on:
+  schedule:
+    - cron: "53 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    environment: evidence
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
+        with:
+          role-to-assume: ${{ vars.VALIDATOR_ROLE_ARN }}
+          aws-region: us-east-1
+      - name: Fetch remediation items
+        env:
+          BUCKET: ${{ vars.EVIDENCE_BUCKET }}
+        run: aws s3 cp "s3://${BUCKET}/remediation/items.json" items.json
+      - name: Validate
+        id: validate
+        run: |
+          set +e
+          python -m validator.run --collect --tracker items.json \
+            --out out --evidence-dir evidence
+          echo "exit=$?" >> "$GITHUB_OUTPUT"
+          cat out/report.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Schema check
+        run: |
+          python -m validator.schema_check \
+            schemas/oscal_assessment-results_schema.json \
+            out/assessment-results.json
+      - name: Store results
+        env:
+          BUCKET: ${{ vars.EVIDENCE_BUCKET }}
+        run: |
+          aws s3 cp evidence "s3://${BUCKET}/" --recursive \
+            --sse aws:kms --only-show-errors
+          stamp=$(date -u +%Y-%m-%dT%H%M%SZ)
+          aws s3 cp out "s3://${BUCKET}/validation/${stamp}/" \
+            --recursive --sse aws:kms --only-show-errors

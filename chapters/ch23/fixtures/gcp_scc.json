@@ -1,0 +1,11 @@
+[
+ {"finding": {"name": "organizations/123/sources/456/findings/f1", "category": "PUBLIC_BUCKET_ACL",
+   "resourceName": "//storage.googleapis.com/ngd-research-exports", "state": "ACTIVE",
+   "severity": "HIGH", "eventTime": "2026-11-30T02:10:00Z", "mute": "UNMUTED"}},
+ {"finding": {"name": "organizations/123/sources/456/findings/f2", "category": "BUCKET_POLICY_ONLY_DISABLED",
+   "resourceName": "//storage.googleapis.com/ngd-ml-staging", "state": "INACTIVE",
+   "severity": "MEDIUM", "eventTime": "2026-11-29T22:41:00Z", "mute": "UNMUTED"}},
+ {"finding": {"name": "organizations/123/sources/456/findings/f3", "category": "MFA_NOT_ENFORCED",
+   "resourceName": "//cloudresourcemanager.googleapis.com/organizations/123", "state": "ACTIVE",
+   "severity": "HIGH", "eventTime": "2026-11-30T01:00:00Z", "mute": "MUTED"}}
+]

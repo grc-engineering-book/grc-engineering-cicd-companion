@@ -1,0 +1,16 @@
+digraph rmf {
+  graph [rankdir=TB, bgcolor="white", fontname="Helvetica", pad=0.3, nodesep=0.25, ranksep=0.28, dpi=200];
+  node  [shape=box, style="rounded,filled", fillcolor="white", color="#555555", fontname="Helvetica", fontsize=17, margin="0.15,0.07"];
+  edge  [color="#555555", arrowsize=0.7];
+  s1 [label="Prepare", fillcolor="#DCE9F7", color="#1F5FA8", width=1.6]; a1 [label="Automation: asset inventory, common control list"]; h1 [label="People: risk strategy, roles", fillcolor="#F4F4F4"];
+  s2 [label="Categorize", fillcolor="#DCE9F7", color="#1F5FA8", width=1.6]; a2 [label="Automation: data discovery, classification tags"]; h2 [label="People: impact level (FIPS 199)", fillcolor="#F4F4F4"];
+  s3 [label="Select", fillcolor="#DCE9F7", color="#1F5FA8", width=1.6]; a3 [label="Automation: OSCAL profiles, tailoring in version control"]; h3 [label="People: tailoring decisions", fillcolor="#F4F4F4"];
+  s4 [label="Implement", fillcolor="#DCE9F7", color="#1F5FA8", width=1.6]; a4 [label="Automation: policies, pipelines, component definitions"]; h4 [label="People: SSP narrative", fillcolor="#F4F4F4"];
+  s5 [label="Assess", fillcolor="#DCE9F7", color="#1F5FA8", width=1.6]; a5 [label="Automation: test evidence, OSCAL assessment results"]; h5 [label="People: determinations, interviews", fillcolor="#F4F4F4"];
+  s6 [label="Authorize", fillcolor="#DCE9F7", color="#1F5FA8", width=1.6]; a6 [label="Automation: current findings, POA&M, exceptions"]; h6 [label="People: risk acceptance decision", fillcolor="#FBE3E0", color="#B23B2E"];
+  s7 [label="Monitor", fillcolor="#DCE9F7", color="#1F5FA8", width=1.6]; a7 [label="Automation: daily checks, drift, freshness, reports"]; h7 [label="People: analysis, response, reporting", fillcolor="#F4F4F4"];
+  s1 -> s2 -> s3 -> s4 -> s5 -> s6 -> s7;
+  s7 -> s1 [constraint=false, style=dashed, label=" ongoing"];
+  {rank=same; s1; a1; h1} {rank=same; s2; a2; h2} {rank=same; s3; a3; h3} {rank=same; s4; a4; h4} {rank=same; s5; a5; h5} {rank=same; s6; a6; h6} {rank=same; s7; a7; h7}
+  s1 -> a1 -> h1 [style=invis]; s2 -> a2 -> h2 [style=invis]; s3 -> a3 -> h3 [style=invis]; s4 -> a4 -> h4 [style=invis]; s5 -> a5 -> h5 [style=invis]; s6 -> a6 -> h6 [style=invis]; s7 -> a7 -> h7 [style=invis];
+}

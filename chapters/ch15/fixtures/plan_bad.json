@@ -1,0 +1,238 @@
+{
+  "format_version": "1.2",
+  "terraform_version": "1.14.0",
+  "resource_changes": [
+    {
+      "address": "aws_s3_bucket.evidence",
+      "mode": "managed",
+      "type": "aws_s3_bucket",
+      "name": "evidence",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "bucket": "ng-evidence",
+          "force_destroy": false,
+          "tags": {
+            "owner": "platform",
+            "data_classification": "moderate",
+            "system": "northgate-claims"
+          }
+        },
+        "after_unknown": {
+          "id": true,
+          "arn": true,
+          "tags_all": true
+        }
+      }
+    },
+    {
+      "address": "aws_s3_bucket.exports",
+      "mode": "managed",
+      "type": "aws_s3_bucket",
+      "name": "exports",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "bucket": "ng-exports-tmp",
+          "force_destroy": false,
+          "tags": {
+            "owner": "analytics"
+          }
+        },
+        "after_unknown": {
+          "id": true,
+          "arn": true,
+          "tags_all": true
+        }
+      }
+    },
+    {
+      "address": "aws_security_group.db",
+      "mode": "managed",
+      "type": "aws_security_group",
+      "name": "db",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "name": "db",
+          "ingress": [
+            {
+              "from_port": 5432,
+              "to_port": 5432,
+              "protocol": "tcp",
+              "cidr_blocks": [
+                "0.0.0.0/0"
+              ],
+              "ipv6_cidr_blocks": [],
+              "description": "",
+              "prefix_list_ids": [],
+              "security_groups": [],
+              "self": false
+            }
+          ],
+          "tags": {
+            "owner": "platform",
+            "data_classification": "moderate",
+            "system": "northgate-claims"
+          }
+        },
+        "after_unknown": {
+          "id": true
+        }
+      }
+    },
+    {
+      "address": "aws_vpc_security_group_ingress_rule.ssh",
+      "mode": "managed",
+      "type": "aws_vpc_security_group_ingress_rule",
+      "name": "ssh",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "cidr_ipv4": "0.0.0.0/0",
+          "from_port": 22,
+          "to_port": 22,
+          "ip_protocol": "tcp"
+        },
+        "after_unknown": {
+          "id": true,
+          "security_group_id": true
+        }
+      }
+    }
+  ],
+  "configuration": {
+    "root_module": {
+      "resources": [
+        {
+          "address": "aws_s3_bucket_server_side_encryption_configuration.evidence",
+          "mode": "managed",
+          "type": "aws_s3_bucket_server_side_encryption_configuration",
+          "name": "evidence",
+          "expressions": {
+            "bucket": {
+              "references": [
+                "aws_s3_bucket.evidence.id",
+                "aws_s3_bucket.evidence"
+              ]
+            },
+            "rule": [
+              {
+                "apply_server_side_encryption_by_default": [
+                  {
+                    "sse_algorithm": {
+                      "constant_value": "aws:kms"
+                    },
+                    "kms_master_key_id": {
+                      "references": [
+                        "aws_kms_key.evidence.arn",
+                        "aws_kms_key.evidence"
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "address": "aws_s3_bucket_public_access_block.evidence",
+          "mode": "managed",
+          "type": "aws_s3_bucket_public_access_block",
+          "name": "evidence",
+          "expressions": {
+            "bucket": {
+              "references": [
+                "aws_s3_bucket.evidence.id",
+                "aws_s3_bucket.evidence"
+              ]
+            },
+            "block_public_acls": {
+              "constant_value": true
+            },
+            "block_public_policy": {
+              "constant_value": true
+            },
+            "ignore_public_acls": {
+              "constant_value": true
+            },
+            "restrict_public_buckets": {
+              "constant_value": true
+            }
+          }
+        },
+        {
+          "address": "aws_s3_bucket_server_side_encryption_configuration.exports",
+          "mode": "managed",
+          "type": "aws_s3_bucket_server_side_encryption_configuration",
+          "name": "exports",
+          "expressions": {
+            "bucket": {
+              "references": [
+                "aws_s3_bucket.exports.id",
+                "aws_s3_bucket.exports"
+              ]
+            },
+            "rule": [
+              {
+                "apply_server_side_encryption_by_default": [
+                  {
+                    "sse_algorithm": {
+                      "constant_value": "AES256"
+                    },
+                    "kms_master_key_id": {
+                      "references": [
+                        "aws_kms_key.evidence.arn",
+                        "aws_kms_key.evidence"
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "address": "aws_s3_bucket_public_access_block.exports",
+          "mode": "managed",
+          "type": "aws_s3_bucket_public_access_block",
+          "name": "exports",
+          "expressions": {
+            "bucket": {
+              "references": [
+                "aws_s3_bucket.exports.id",
+                "aws_s3_bucket.exports"
+              ]
+            },
+            "block_public_acls": {
+              "constant_value": false
+            },
+            "block_public_policy": {
+              "constant_value": false
+            },
+            "ignore_public_acls": {
+              "constant_value": false
+            },
+            "restrict_public_buckets": {
+              "constant_value": false
+            }
+          }
+        }
+      ]
+    }
+  }
+}

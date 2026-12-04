@@ -1,0 +1,10 @@
+{
+  "control_id": "PE-3",
+  "title": "Physical Access Control",
+  "status": "not-applicable",
+  "implementation_statement": "No physical facilities are in the authorization boundary.",
+  "responsible_roles": [
+    "isso"
+  ],
+  "last_reviewed": "2026-05-14"
+}

@@ -1,0 +1,19 @@
+{
+  "control_id": "SC-7",
+  "title": "Boundary Protection",
+  "status": "implemented",
+  "implementation_statement": "Public traffic enters only through the load balancer and web application firewall; databases sit in private subnets.",
+  "responsible_roles": [
+    "platform-engineering"
+  ],
+  "automated_checks": [
+    "NET-01"
+  ],
+  "evidence": [
+    {
+      "type": "security-group-scan",
+      "max_age_days": 2
+    }
+  ],
+  "last_reviewed": "2026-05-14"
+}

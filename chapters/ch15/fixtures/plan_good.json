@@ -1,0 +1,134 @@
+{
+  "format_version": "1.2",
+  "terraform_version": "1.14.0",
+  "resource_changes": [
+    {
+      "address": "aws_s3_bucket.evidence",
+      "mode": "managed",
+      "type": "aws_s3_bucket",
+      "name": "evidence",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "bucket": "ng-evidence",
+          "force_destroy": false,
+          "tags": {
+            "owner": "platform",
+            "data_classification": "moderate",
+            "system": "northgate-claims"
+          }
+        },
+        "after_unknown": {
+          "id": true,
+          "arn": true,
+          "tags_all": true
+        }
+      }
+    },
+    {
+      "address": "aws_security_group.db",
+      "mode": "managed",
+      "type": "aws_security_group",
+      "name": "db",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "name": "db",
+          "ingress": [
+            {
+              "from_port": 5432,
+              "to_port": 5432,
+              "protocol": "tcp",
+              "cidr_blocks": [
+                "10.20.0.0/16"
+              ],
+              "ipv6_cidr_blocks": [],
+              "description": "",
+              "prefix_list_ids": [],
+              "security_groups": [],
+              "self": false
+            }
+          ],
+          "tags": {
+            "owner": "platform",
+            "data_classification": "moderate",
+            "system": "northgate-claims"
+          }
+        },
+        "after_unknown": {
+          "id": true
+        }
+      }
+    }
+  ],
+  "configuration": {
+    "root_module": {
+      "resources": [
+        {
+          "address": "aws_s3_bucket_server_side_encryption_configuration.evidence",
+          "mode": "managed",
+          "type": "aws_s3_bucket_server_side_encryption_configuration",
+          "name": "evidence",
+          "expressions": {
+            "bucket": {
+              "references": [
+                "aws_s3_bucket.evidence.id",
+                "aws_s3_bucket.evidence"
+              ]
+            },
+            "rule": [
+              {
+                "apply_server_side_encryption_by_default": [
+                  {
+                    "sse_algorithm": {
+                      "constant_value": "aws:kms"
+                    },
+                    "kms_master_key_id": {
+                      "references": [
+                        "aws_kms_key.evidence.arn",
+                        "aws_kms_key.evidence"
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "address": "aws_s3_bucket_public_access_block.evidence",
+          "mode": "managed",
+          "type": "aws_s3_bucket_public_access_block",
+          "name": "evidence",
+          "expressions": {
+            "bucket": {
+              "references": [
+                "aws_s3_bucket.evidence.id",
+                "aws_s3_bucket.evidence"
+              ]
+            },
+            "block_public_acls": {
+              "constant_value": true
+            },
+            "block_public_policy": {
+              "constant_value": true
+            },
+            "ignore_public_acls": {
+              "constant_value": true
+            },
+            "restrict_public_buckets": {
+              "constant_value": true
+            }
+          }
+        }
+      ]
+    }
+  }
+}

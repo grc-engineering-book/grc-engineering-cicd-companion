@@ -1,0 +1,135 @@
+[
+  {
+    "check_id": "AWS-AC2-01",
+    "title": "Console users have signed in within the inactivity limit",
+    "control_ids": [
+      "AC-2",
+      "AC-2(3)"
+    ],
+    "target": "123456789012",
+    "result": "fail",
+    "observed": "1 finding(s)",
+    "findings": [
+      "bob (last sign-in never)"
+    ],
+    "not_proven": "Whether access is still needed; that is the access review.",
+    "collected_at": "2026-06-09T12:00:00Z",
+    "collector": "projects/02-control-validation/validator/collect_aws.py"
+  },
+  {
+    "check_id": "AWS-AC2-02",
+    "title": "Active access keys are younger than the rotation limit",
+    "control_ids": [
+      "AC-2",
+      "IA-5(1)"
+    ],
+    "target": "123456789012",
+    "result": "fail",
+    "observed": "1 finding(s)",
+    "findings": [
+      "svc-etl key ...LR3T (218 days)"
+    ],
+    "not_proven": "Whether keys are stored securely or used by the right workload.",
+    "collected_at": "2026-06-09T12:00:00Z",
+    "collector": "projects/02-control-validation/validator/collect_aws.py"
+  },
+  {
+    "check_id": "AWS-IA2-01",
+    "title": "Every IAM user with a console password has an MFA device",
+    "control_ids": [
+      "IA-2(1)",
+      "IA-2(2)"
+    ],
+    "target": "123456789012",
+    "result": "fail",
+    "observed": "1 finding(s)",
+    "findings": [
+      "bob"
+    ],
+    "not_proven": "Federated users; MFA for them is enforced in the identity provider.",
+    "collected_at": "2026-06-09T12:00:00Z",
+    "collector": "projects/02-control-validation/validator/collect_aws.py"
+  },
+  {
+    "check_id": "AWS-AU2-01",
+    "title": "A multi-region CloudTrail trail is logging",
+    "control_ids": [
+      "AU-2",
+      "AU-12"
+    ],
+    "target": "123456789012",
+    "result": "pass",
+    "observed": "no findings",
+    "findings": [],
+    "not_proven": "That the logged events match the organization's AU-2 event list.",
+    "collected_at": "2026-06-09T12:00:00Z",
+    "collector": "projects/02-control-validation/validator/collect_aws.py"
+  },
+  {
+    "check_id": "AWS-CM6-01",
+    "title": "No security group allows administrative or database ports from anywhere",
+    "control_ids": [
+      "CM-6",
+      "CM-7",
+      "SC-7"
+    ],
+    "target": "123456789012",
+    "result": "fail",
+    "observed": "1 finding(s)",
+    "findings": [
+      "us-east-1 sg-12d7a2e902838214f ports [5432] open to ['0.0.0.0/0']"
+    ],
+    "not_proven": "Other network paths such as NACLs, load balancers or peering.",
+    "collected_at": "2026-06-09T12:00:00Z",
+    "collector": "projects/02-control-validation/validator/collect_aws.py"
+  },
+  {
+    "check_id": "AWS-SC28-01",
+    "title": "Every S3 bucket uses default encryption with the required algorithm",
+    "control_ids": [
+      "SC-28",
+      "SC-28(1)"
+    ],
+    "target": "123456789012",
+    "result": "fail",
+    "observed": "2 finding(s)",
+    "findings": [
+      "ng-exports-tmp (none)",
+      "ng-cloudtrail-logs (none)"
+    ],
+    "not_proven": "Key policies, key rotation, or who can use the key.",
+    "collected_at": "2026-06-09T12:00:00Z",
+    "collector": "projects/02-control-validation/validator/collect_aws.py"
+  },
+  {
+    "check_id": "AWS-SC28-02",
+    "title": "EBS encryption by default is enabled in every in-scope region",
+    "control_ids": [
+      "SC-28"
+    ],
+    "target": "123456789012",
+    "result": "fail",
+    "observed": "1 finding(s)",
+    "findings": [
+      "us-east-1"
+    ],
+    "not_proven": "Volumes created before the setting was enabled.",
+    "collected_at": "2026-06-09T12:00:00Z",
+    "collector": "projects/02-control-validation/validator/collect_aws.py"
+  },
+  {
+    "check_id": "TRK-SI2-01",
+    "title": "No open remediation item is past its severity-based due date",
+    "control_ids": [
+      "SI-2",
+      "RA-5"
+    ],
+    "target": "123456789012",
+    "result": "unknown",
+    "observed": "data not collected",
+    "findings": [],
+    "not_proven": "That findings were correctly rated or that fixes are effective.",
+    "collected_at": "2026-06-09T12:00:00Z",
+    "collector": "projects/02-control-validation/validator/collect_aws.py"
+  }
+]

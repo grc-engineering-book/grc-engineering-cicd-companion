@@ -1,0 +1,71 @@
+{
+  "decision": "block",
+  "reasons": [
+    "secrets: 1 > 0",
+    "sast_high: 1 > 0",
+    "dependency_vulns: 2 > 0"
+  ],
+  "system": "claims-ingest",
+  "data_class": "phi",
+  "tier": "tier-1",
+  "as_of": "2026-11-25",
+  "decided_at": "2026-12-04T15:39:29Z",
+  "repository": null,
+  "commit": null,
+  "run_id": null,
+  "policy_version": "2026.11",
+  "inputs": {
+    "junit.xml": "7dab80bbfc3819e5b5ca6a5dd3d98b68f5506283b576048a88d0151855070bef",
+    "bandit.json": "0421f00eb2b7a8c635233f956b4c04ee84cffbc8e985cecf89ba69b44751b129",
+    "pip-audit.json": "f04c2a166703c9bff85b1025d62078b80b4c0b4902d2b84b86fed7ba77f6d9b4",
+    "gitleaks.json": "e67f7af8a43dd735b64f4a552a65db1aaaa5226d82fbb4cb5af8e5c8d0ac6ba4"
+  },
+  "counts": {
+    "dependency_vulns": 2,
+    "sast_high": 1,
+    "secrets": 1
+  },
+  "findings": [
+    {
+      "key": "sast:B602:app/claims/bad_mod.py",
+      "category": "sast_high",
+      "detail": "B602 app/claims/bad_mod.py:4 subprocess call with shell=True identified, security issue."
+    },
+    {
+      "key": "dependency:PYSEC-2026-1873",
+      "category": "dependency_vulns",
+      "detail": "requests==2.31.0 PYSEC-2026-1873 (fix: 2.32.0)"
+    },
+    {
+      "key": "dependency:PYSEC-2026-2275",
+      "category": "dependency_vulns",
+      "detail": "requests==2.31.0 PYSEC-2026-2275 (fix: 2.33.0)"
+    },
+    {
+      "key": "secret:github-pat:/tmp/leak/config.py:3",
+      "category": "secrets",
+      "detail": "github-pat in /tmp/leak/config.py line 3"
+    }
+  ],
+  "waived": [
+    {
+      "key": "dependency:PYSEC-2026-1872",
+      "category": "dependency_vulns",
+      "detail": "requests==2.31.0 PYSEC-2026-1872 (fix: 2.32.4)",
+      "exception_id": "EXC-0021",
+      "expires": "2026-12-31"
+    }
+  ],
+  "rejected_exceptions": [
+    {
+      "file": "EXC-0023.json",
+      "reason": "7 schema error(s), e.g. 'Too short' is too short"
+    }
+  ],
+  "refused_exceptions": [
+    {
+      "exception_id": "EXC-0022",
+      "reason": "secrets cannot be waived in tier-1"
+    }
+  ]
+}

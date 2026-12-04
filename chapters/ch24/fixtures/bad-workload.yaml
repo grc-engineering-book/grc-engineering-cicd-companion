@@ -1,0 +1,22 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: reports
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: report-runner
+  namespace: reports
+spec:
+  selector:
+    matchLabels: {app: report-runner}
+  template:
+    metadata:
+      labels: {app: report-runner}
+    spec:
+      containers:
+        - name: runner
+          image: ghcr.io/northgate-demo/report-runner:latest
+          securityContext:
+            privileged: true

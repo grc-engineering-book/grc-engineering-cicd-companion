@@ -1,0 +1,20 @@
+name: triage
+
+on:
+  pull_request_target:
+    types: [opened, edited]
+  issue_comment:
+    types: [created]
+
+jobs:
+  label:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - name: Greet
+        run: echo "Thanks for '${{ github.event.pull_request.title }}'"
+      - name: Install
+        run: npm install && npm test
+      - uses: some-org/labeler@main

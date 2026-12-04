@@ -1,0 +1,11 @@
+[
+ {"complianceState": "Compliant", "policyDefinitionName": "storage-require-secure-transfer",
+  "resourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-claims/providers/Microsoft.Storage/storageAccounts/stngclaims",
+  "timestamp": "2026-11-30T03:55:41Z", "policyAssignmentName": "northgate-baseline"},
+ {"complianceState": "NonCompliant", "policyDefinitionName": "storage-disallow-public-blob-access",
+  "resourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-marketing/providers/Microsoft.Storage/storageAccounts/stngwebassets",
+  "timestamp": "2026-11-30T03:55:41Z", "policyAssignmentName": "northgate-baseline"},
+ {"complianceState": "Exempt", "policyDefinitionName": "storage-disallow-public-blob-access",
+  "resourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-docs/providers/Microsoft.Storage/storageAccounts/stngpublicdocs",
+  "timestamp": "2026-11-30T03:55:41Z", "policyAssignmentName": "northgate-baseline"}
+]

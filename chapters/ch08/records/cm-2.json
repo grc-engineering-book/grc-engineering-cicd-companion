@@ -1,0 +1,19 @@
+{
+  "control_id": "CM-2",
+  "title": "Baseline Configuration",
+  "status": "implemented",
+  "implementation_statement": "The baseline is the Terraform modules and image build files on the main branch of the platform repositories.",
+  "responsible_roles": [
+    "platform-engineering"
+  ],
+  "automated_checks": [
+    "GH-05"
+  ],
+  "evidence": [
+    {
+      "type": "baseline-commit",
+      "max_age_days": 2
+    }
+  ],
+  "last_reviewed": "2026-05-14"
+}

@@ -1,0 +1,21 @@
+name: oidc-aws-read
+
+on:
+  workflow_dispatch:
+
+permissions:
+  id-token: write   # lets the job request an OIDC token
+  contents: read
+
+jobs:
+  whoami:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Get short-lived AWS credentials
+        uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
+        with:
+          role-to-assume: arn:aws:iam::111122223333:role/grc-evidence-reader
+          aws-region: us-east-1
+
+      - name: Confirm identity
+        run: aws sts get-caller-identity

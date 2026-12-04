@@ -1,0 +1,78 @@
+name: container
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+env:
+  TRIVY_VERSION: "0.77.0"
+  TRIVY_SHA256: c9504e6ff8184b91e8e7266c84ad8538f76347f1e5488e07cb083855883cd9a6
+
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - run: pip install PyYAML==6.0.3
+      - name: Install Trivy (checksum verified)
+        run: |
+          url="https://github.com/aquasecurity/trivy/releases/download"
+          file="trivy_${TRIVY_VERSION}_Linux-64bit.tar.gz"
+          curl -sSfL -o "$file" "$url/v${TRIVY_VERSION}/$file"
+          echo "${TRIVY_SHA256}  $file" | sha256sum -c -
+          tar xzf "$file" trivy
+          sudo mv trivy /usr/local/bin/
+      - name: Dockerfile rules
+        run: python dockerfile_check.py app/Dockerfile
+      - name: Manifest rules
+        run: python kube_check.py k8s/*.yaml
+      - name: Trivy misconfiguration scan
+        run: |
+          trivy config --exit-code 1 --ignorefile .trivyignore.yaml \
+            --format sarif --output trivy-config.sarif .
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: config-scan
+          path: trivy-config.sarif
+          retention-days: 30
+
+  image:
+    needs: checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install Trivy (checksum verified)
+        run: |
+          url="https://github.com/aquasecurity/trivy/releases/download"
+          file="trivy_${TRIVY_VERSION}_Linux-64bit.tar.gz"
+          curl -sSfL -o "$file" "$url/v${TRIVY_VERSION}/$file"
+          echo "${TRIVY_SHA256}  $file" | sha256sum -c -
+          tar xzf "$file" trivy
+          sudo mv trivy /usr/local/bin/
+      - name: Build
+        run: docker build -t claims-api:ci app
+      - name: Scan image
+        run: |
+          trivy image --exit-code 1 --severity CRITICAL,HIGH \
+            --ignore-unfixed --format json --output image.json \
+            claims-api:ci
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: image-scan
+          path: image.json
+          retention-days: 30

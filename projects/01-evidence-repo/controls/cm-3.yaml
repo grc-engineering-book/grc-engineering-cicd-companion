@@ -1,0 +1,5 @@
+control_id: CM-3
+owner: platform-engineering
+evidence:
+  - type: repo-ruleset-export
+    max_age_days: 2

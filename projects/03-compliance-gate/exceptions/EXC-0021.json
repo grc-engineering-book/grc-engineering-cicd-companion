@@ -1,0 +1,14 @@
+{
+  "id": "EXC-0021",
+  "check_id": "dependency:PYSEC-2026-1872",
+  "control_ids": ["SI-2", "RA-5"],
+  "scope": "claims-ingest, requests 2.31.0 until upgrade to 2.32.x",
+  "justification": "Upgrade blocked by a vendored client that pins requests; the affected proxy-auth code path is not used and egress is restricted.",
+  "compensating_controls": ["SC-7 egress allowlist", "SI-4 egress monitoring"],
+  "risk_rating": "low",
+  "requested_by": "tomas.rivera",
+  "approved_by": "leah.brandt (ISSO)",
+  "approved_on": "2026-11-20",
+  "expires": "2026-12-31",
+  "poam_id": "POAM-131"
+}

@@ -1,0 +1,16 @@
+{
+  "control_id": "AU-6",
+  "title": "Audit Record Review, Analysis, and Reporting",
+  "status": "implemented",
+  "implementation_statement": "The security operations team reviews correlated alerts daily and documents weekly review summaries.",
+  "responsible_roles": [
+    "security-operations"
+  ],
+  "evidence": [
+    {
+      "type": "review-summary",
+      "max_age_days": 8
+    }
+  ],
+  "last_reviewed": "2026-05-14"
+}

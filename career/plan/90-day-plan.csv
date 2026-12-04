@@ -1,0 +1,19 @@
+week,phase,title,skill_area,deliverable
+1,Foundations,Set up GitHub account security and a portfolio repository,Git and GitHub,Repository with 2FA and a ruleset on main
+1,Foundations,Read one control family end to end in SP 800-53,Frameworks,Notes decomposing three controls into technical and procedural parts
+2,Foundations,Python refresher with the Chapter 9 scripts,Python,Two Chapter 9 scripts running with your own fixtures
+2,Foundations,YAML and JSON Schema practice,YAML and JSON,A JSON Schema for a control record with passing and failing examples
+3,Foundations,First GitHub Actions workflow with pinned actions,CI/CD,A workflow that runs tests and passes actionlint
+3,Foundations,Read your cloud provider's IAM documentation,Cloud,Read-only role assumed from GitHub with OIDC in a sandbox
+4,Foundations,Checkpoint: self-assess against the skills matrix,All,Updated skills matrix with evidence links
+5,Build,Project 1 evidence repository in a sandbox,Python,Evidence bucket in governance mode and one week of collection
+6,Build,Add two collectors of your own,Python,Collectors with tests and control records
+7,Build,Project 3 gate in report-only mode on your own repositories,CI/CD,Decision records for ten pull requests
+8,Build,Write and test three Rego policies,Policy-as-code,Policies with opa test coverage and a Conftest run on a plan
+8,Build,Checkpoint: write the Project 1 README for a portfolio audience,Communication,README with problem statement and limits
+9,Integrate,Project 2 checks for three controls you know well,Frameworks,Results with not-proven statements and OSCAL output
+10,Integrate,Remediation items and POA&M from your scan outputs,Frameworks,POA&M CSV and schema-valid OSCAL
+11,Integrate,End-to-end run and dashboard,All,Recorded demo of the full pipeline
+12,Show,Write two articles explaining design decisions,Communication,Published posts linked from the portfolio
+12,Show,Mock interviews using Chapter 34 questions,Communication,Recorded answers to ten questions with notes
+13,Show,Checkpoint: apply and reflect,All,Applications sent; updated skills matrix; next 90-day plan
